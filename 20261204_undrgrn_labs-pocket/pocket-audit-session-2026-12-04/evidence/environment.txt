@@ -1,0 +1,25 @@
+Environment
+===========
+
+Host
+  Linux 6.6.117-45.14.1.tl4.x86_64 x86_64
+  32 vCPU
+  123 GiB RAM
+  No GPU used
+
+Toolchains
+  rustc 1.93.0 (default, used only for the first probe)
+  rustc 1.100.0 (0ef1bc386 2026-11-09) — installed via rustup, selected by the
+    repository's rust-toolchain.toml; this is the compiler all results used
+  cargo 1.93.0 (083ac5135 2025-12-15)
+  Python 3.11.1
+  git 2.43.0
+
+Build notes
+  - `pocket-quickjs` is built for wasm32-wasip1 by `pocket-wasmtime`'s build
+    script, using the wasi-sdk the repository's scripts download.
+  - Release profile, 32 cores. Full workspace test run: ~3m45s.
+  - No changes were made to either repository other than adding
+    `crates/pocket-wasmtime/examples/boot.rs`.
+
+Archive built at 2026-12-04T04:19Z.

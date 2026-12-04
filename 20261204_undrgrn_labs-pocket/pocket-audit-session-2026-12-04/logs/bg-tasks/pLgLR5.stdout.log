@@ -1,0 +1,30 @@
+test tick_before_start_fails ... ok
+test uncaught_rejection_fails_entrypoint ... ok
+test throwing_exception_getters_do_not_derail_guest_settlement ... ok
+test unsettled_promise_reports_stalled ... ok
+test uncaught_guest_errors_preserve_transaction_outcomes ... ok
+test zero_delay_timer_stays_inline ... ok
+test set_timeout_idles_until_due ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running tests/transaction_provenance.rs (target/release/build/pocket-wasmtime/b616859525855bd0/out/transaction_provenance-b616859525855bd0)
+
+running 8 tests
+test guest_settlement_cannot_register_a_transaction_error ... ok
+test guest_native_callback_and_decoder_replacements_cannot_brand_errors ... ok
+test authentic_async_outcomes_survive_guest_intrinsic_replacement ... ok
+test old_exceptions_cannot_replay_transaction_provenance_in_a_new_run ... ok
+test uncertain_outcomes_preserve_native_provenance_through_guest_code ... ok
+test guest_state_cannot_forge_host_transaction_metadata ... ok
+test authentic_immediate_and_blocking_outcomes_use_native_provenance ... ok
+test parked_engine_retains_private_callbacks_and_authentic_exception_identity ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests pocket_wasmtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

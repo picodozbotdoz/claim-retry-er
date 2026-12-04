@@ -1,0 +1,996 @@
+warning: unused workspace dependency `pocket-fixture`
+  --> Cargo.toml:71:1
+   |
+71 | pocket-fixture = { path = "crates/pocket-fixture" }
+   | ^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `pocket-fixture`
+warning: unused workspace dependency `pocket-http`
+  --> Cargo.toml:68:1
+   |
+68 | pocket-http = { path = "crates/pocket-http" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `pocket-http`
+warning: unused workspace dependency `pocket-wasi`
+  --> Cargo.toml:72:1
+   |
+72 | pocket-wasi = { path = "crates/pocket-wasi" }
+   | ^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `pocket-wasi`
+warning: workspace (manifest) generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 0.17s
+     Running unittests src/lib.rs (target/release/build/pocket-abi/a99c34d717008d43/out/pocket_abi-a99c34d717008d43)
+
+running 32 tests
+test base64::tests::refuses_what_is_not_base64 ... ok
+test base64::tests::round_trips_every_length ... ok
+test buffers::tests::bad_references_are_errors ... ok
+test buffers::tests::byte_arrays_written_before_still_read ... ok
+test buffers::tests::guest_headers_nested_too_deep_are_refused ... ok
+test buffers::tests::nesting_counts_brackets_outside_strings ... ok
+test buffers::tests::plain_json_holds_bytes_as_base64 ... ok
+test engine::tests::a_region_past_the_end_of_memory_is_none ... ok
+test engine::tests::a_request_nested_too_deep_is_refused_with_einval ... ok
+test engine::tests::a_request_with_too_many_attachments_is_refused ... ok
+test engine::tests::a_table_outside_memory_is_refused_without_overflowing ... ok
+test engine::tests::accepts_version_1 ... ok
+test engine::tests::a_header_over_the_limit_is_refused_before_it_is_read ... ok
+test engine::tests::describes_attached_buffers ... ok
+test engine::tests::attachments_that_alias_the_same_memory_are_refused ... ok
+test engine::tests::packs_a_pointer_and_a_length ... ok
+test engine::tests::refuses_any_other_import ... ok
+test engine::tests::refuses_missing_exports ... ok
+test errno::tests::an_io_error_names_its_path ... ok
+test errno::tests::io_errors_map_to_the_errno_of_their_kind ... ok
+test json::tests::json_holds_only_its_text_on_the_heap ... ok
+test json::tests::json_read_from_text_is_kept_compact_with_its_keys_in_order ... ok
+test json::tests::json_reads_back_through_a_value_and_through_a_tagged_enum ... ok
+test transaction::tests::malformed_transaction_outcomes_are_rejected ... ok
+test transaction::tests::transaction_outcomes_survive_abi_and_engine_conversion ... ok
+test transaction::tests::uncertain_outcomes_preserve_identity_without_claiming_visibility ... ok
+test waiting::tests::a_ready_future_needs_no_wait ... ok
+test waiting::tests::a_slice_blocked_in_the_gate_reports_its_deadline_and_keeps_no_waker ... ok
+test buffers::tests::guest_headers_over_the_limit_are_refused ... ok
+test buffers::tests::a_large_buffer_in_plain_json_is_a_third_over_its_size ... ok
+test waiting::tests::a_sleep_is_pending_until_its_deadline ... ok
+test waiting::tests::block_on_until_polls_again_when_its_time_comes ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/wire.rs (target/release/build/pocket-abi/38931fb1fe520586/out/wire-38931fb1fe520586)
+
+running 3 tests
+test every_variant_has_exactly_one_vector ... ok
+test the_checked_in_vectors_decode_to_the_same_values ... ok
+test the_wire_matches_the_checked_in_vectors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/pocket-conformance/21a95625d1a72280/out/pocket_conformance-21a95625d1a72280)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/pocket-contracts/12073e2b02460789/out/pocket_contracts-12073e2b02460789)
+
+running 15 tests
+test budget::tests::a_budget_holds_only_its_own_charges ... ok
+test budget::tests::a_charge_is_given_back_when_dropped ... ok
+test budget::tests::a_child_counts_against_its_parent ... ok
+test budget::tests::an_unlimited_budget_takes_anything ... ok
+test budget::tests::past_the_limit_is_refused_unless_nothing_else_is_held ... ok
+test budget::tests::set_ignores_the_limit_and_resize_shrinks ... ok
+test vm_buffer::tests::a_buffer_is_charged_its_capacity_and_gives_it_back_when_dropped ... ok
+test vm_buffer::tests::a_mapped_buffer_keeps_its_charge_and_a_moved_one_changes_budget ... ok
+test vm_buffer::tests::a_part_split_off_takes_its_share_of_the_charge_with_it ... ok
+test vm_buffer::tests::a_recharge_takes_the_new_budget_before_giving_back_the_old ... ok
+test vm_buffer::tests::growing_bytes_charges_the_growth_before_allocating_it ... ok
+test vm_buffer::tests::empty_strings_are_charged_for_the_room_they_take_in_their_vec ... ok
+test vm_buffer::tests::past_the_limit_a_new_buffer_is_refused_and_a_kept_one_counted ... ok
+test vm_buffer::tests::allocations_are_rounded_up_to_a_size_class_with_room_for_a_header ... ok
+test vm_buffer::tests::json_is_measured_by_its_elements ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/pocket-fixture/2909561e59c82223/out/pocket_fixture-2909561e59c82223)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/pocket-http/bfef7aac4586a11b/out/pocket_http-bfef7aac4586a11b)
+
+running 7 tests
+test tests::a_bare_origin_covers_every_path ... ok
+test tests::a_credential_can_be_scoped_to_https_or_a_loopback_host ... ok
+test tests::a_credential_cant_be_scoped_to_plain_http - should panic ... ok
+test tests::a_name_that_ends_in_localhost_isnt_loopback - should panic ... ok
+test tests::dot_segments_cannot_climb_out_of_a_prefix ... ok
+test tests::scopes_match_whole_origins_and_path_segments ... ok
+test tests::segments_a_server_may_route_elsewhere_are_outside_every_prefix ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/authorization.rs (target/release/build/pocket-http/5eeb40ea56c141ee/out/authorization-5eeb40ea56c141ee)
+
+running 1 test
+test injected_authorization_replaces_url_userinfo_authorization ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/http.rs (target/release/build/pocket-http/5214d0126604ac8c/out/http-5214d0126604ac8c)
+
+running 23 tests
+test a_body_past_the_budget_fails_and_is_not_retried ... ok
+test a_fetch_dropped_before_it_is_polled_is_cancelled_too ... ok
+test a_caller_gets_a_quarter_of_the_clients_cap_unless_it_asks_for_more ... ok
+test a_method_that_isnt_a_token_is_refused_before_anything_is_counted ... ok
+test a_caller_can_have_its_own_cap_within_the_clients ... ok
+test a_response_holds_its_bytes_against_the_budget_until_it_is_dropped ... ok
+test authorization_is_not_carried_through_redirects ... ok
+test a_cancelled_fetch_stops_retrying ... ok
+test authorization_preserves_unowned_and_repeated_host_values ... ok
+test authorization_ownership_matches_the_origin_and_path ... ok
+test callers_share_the_client_and_keep_their_own_counts ... ok
+test every_gate_must_admit_a_callers_request ... ok
+test injected_headers_replace_the_guests_and_stay_hidden ... ok
+test invalid_host_authorization_remains_a_hidden_error ... ok
+test every_attempt_sends_the_whole_body_and_it_is_charged_once ... ok
+test response_headers_are_charged_to_the_budget ... ok
+test response_headers_count_against_the_response_cap ... ok
+test rewrites_run_callers_first_and_the_rules_judge_the_result ... ok
+test rules_admit_their_prefix_and_methods_only ... ok
+test the_gate_can_refuse_after_the_rules_admit ... ok
+test refused_requests_are_retried_and_unsafe_ones_are_not ... ok
+test each_way_to_fail_to_connect_has_its_own_errno ... ok
+test large_bodies_and_slow_servers_fail_cleanly ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running unittests src/lib.rs (target/release/build/pocket-quickjs/5e7368e7fddb23ca/out/pocket_quickjs-5e7368e7fddb23ca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/build/pocket-sandbox/e85d8b270f52dfd2/out/pocket_sandbox-e85d8b270f52dfd2)
+
+running 22 tests
+test pipe::tests::a_drained_pipe_keeps_the_most_recent_bytes_and_empties_when_taken ... ok
+test pipe::tests::a_full_pipe_waits_and_a_closed_one_breaks ... ok
+test sandbox::effects::tests::a_body_that_looks_like_the_base64_form_is_still_text ... ok
+test pipe::tests::a_nonblocking_write_does_not_register_a_waiter ... ok
+test sandbox::effects::tests::malformed_bodies_are_refused ... ok
+test sandbox::effects::tests::other_bodies_are_kept_as_base64 ... ok
+test sandbox::effects::tests::size_of_a_large_body_in_each_form ... ignored, size measurement
+test sandbox::effects::tests::outboxes_from_before_still_decode ... ok
+test sandbox::effects::tests::text_bodies_are_kept_as_strings ... ok
+test pipe::tests::a_drained_pipe_never_waits_and_keeps_the_order ... ok
+test sandbox::spawn::tests::a_shebang_names_an_interpreter_and_one_argument ... ok
+test sandbox::spawn::tests::a_shebang_tolerates_spaces_a_carriage_return_and_a_missing_newline ... ok
+test sandbox::spawn::tests::an_empty_path_is_kept_rather_than_replaced_by_the_default ... ok
+test sandbox::spawn::tests::an_empty_shebang_names_nothing ... ok
+test sandbox::spawn::tests::env_looks_the_program_up_instead_of_being_the_interpreter ... ok
+test sandbox::spawn::tests::env_split_string_is_skipped ... ok
+test sandbox::spawn::tests::env_with_no_program_is_the_interpreter ... ok
+test sandbox::spawn::tests::text_that_is_not_a_shebang_is_refused ... ok
+test sandbox::spawn::tests::the_search_path_comes_from_the_spawn_then_the_parent_then_the_default ... ok
+test sandbox::spawn::tests::the_search_path_takes_the_first_of_repeated_names_and_matches_the_name_exactly ... ok
+test wait::tests::a_waiter_registers_once_under_its_key_and_removes_itself ... ok
+test sandbox::host_io::tests::write_all_delivers_input_larger_than_a_pipe_in_order ... ok
+
+test result: ok. 21 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/allocations.rs (target/release/build/pocket-sandbox/38b6853ee031f820/out/allocations-38b6853ee031f820)
+
+running 2 tests
+test a_one_mebibyte_write_to_a_descriptor ... ignored, allocation measurement
+test a_stat_of_a_path_forty_directories_deep ... ignored, allocation measurement
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/approval.rs (target/release/build/pocket-sandbox/b2af5d59b4432fcd/out/approval-b2af5d59b4432fcd)
+
+running 11 tests
+test a_held_call_canceled_and_submitted_again_under_its_id_is_not_the_one_released ... ok
+test a_held_call_cannot_be_replaced_by_submitting_its_id_again ... ok
+test abort_returns_held_calls_to_the_last_commit ... ok
+test abort_refuses_while_a_call_runs_so_a_held_call_cannot_come_back_under_its_id ... ok
+test canceling_a_held_call_completes_it ... ok
+test held_calls_keep_their_tickets_through_a_commit_and_a_restore ... ok
+test releasing_for_a_process_that_has_finished_is_esrch ... ok
+test synchronous_calls_cannot_be_held ... ok
+test checkpoints_carry_held_calls_to_restores_and_forks ... ok
+test denied_calls_fail_immediately ... ok
+test rejected_calls_fail_in_the_guest_without_running ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/blobs.rs (target/release/build/pocket-sandbox/6d5f948ab12dfc55/out/blobs-6d5f948ab12dfc55)
+
+running 7 tests
+test atomic_writes_are_a_single_put ... ok
+test a_get_and_put_backend_serves_whole_files ... ok
+test blob_mounts_are_external_and_never_versioned ... ok
+test blocking_mounts_run_on_the_pool_without_configuration ... ok
+test listing_backends_get_directories_from_key_prefixes ... ok
+test missing_operations_fail_with_enosys ... ok
+test undeclared_directories_are_invisible_without_list ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/call_orderings.rs (target/release/build/pocket-sandbox/ec547d46b017ac9e/out/call_orderings-ec547d46b017ac9e)
+
+running 1 test
+test every_ordering_of_calls_drafts_and_swaps_keeps_each_reply_and_effect_once ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/caller.rs (target/release/build/pocket-sandbox/813ce9ebb3a1bd37/out/caller-813ce9ebb3a1bd37)
+
+running 5 tests
+test a_call_cannot_write_after_a_draft_until_the_engine_carries_on ... ok
+test a_call_can_write_once_the_engine_carries_on_after_a_draft ... ok
+test a_kept_call_cannot_write_after_a_draft ... ok
+test a_kept_call_cannot_act_on_the_sandbox_its_agent_left ... ok
+test a_shared_host_acts_on_the_sandbox_that_called_it ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/capture_gate.rs (target/release/build/pocket-sandbox/ff688c7c5690aad3/out/capture_gate-ff688c7c5690aad3)
+
+running 11 tests
+test a_capture_does_not_cut_a_realtime_delay_short ... ok
+test a_running_child_refuses_capture_without_closing_its_admission ... ok
+test a_host_request_during_a_capture_completes_after_the_thaw ... ok
+test an_observed_child_exit_has_already_released_capture_admission ... ok
+test capture_closes_host_and_guest_admission_until_dropped ... ok
+test host_output_reads_leave_frozen_pipe_bytes_in_the_checkpoint ... ok
+test host_cutoffs_wait_until_capture_finishes ... ok
+test wait_and_scheduler_timers_cannot_advance_a_captured_clock ... ok
+test pending_pipe_reads_do_not_consume_captured_bytes_until_thaw ... ok
+test checkpoint_keeps_admission_closed_through_publication ... ok
+test work_queued_behind_a_capture_runs_before_work_that_follows_it ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/close_race.rs (target/release/build/pocket-sandbox/9fee34b582a2c68f/out/close_race-9fee34b582a2c68f)
+
+running 1 test
+test a_write_racing_a_close_reports_success ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/commit.rs (target/release/build/pocket-sandbox/c4b26d372556a77c/out/commit-c4b26d372556a77c)
+
+running 47 tests
+test a_checkpoint_needs_an_image_for_exactly_the_running_processes ... ok
+test a_checkpoint_commits_when_only_the_generation_moved ... ok
+test a_checkpoint_never_rebases_onto_files_its_program_didnt_see ... ok
+test a_checkpoint_refuses_a_mount_it_left_alone_when_it_moved ... ok
+test a_call_whose_arguments_nest_too_deep_is_refused_before_anything_records_it ... ok
+test a_draft_refuses_files_that_moved_under_it_and_makes_no_generation ... ok
+test a_checkpoint_right_after_a_rebase_with_a_late_write_lands ... ok
+test a_fork_remembers_its_parent_and_only_it_takes_the_promotion ... ok
+test a_draft_superseded_by_another_sandboxs_commit_hands_over_its_effects ... ok
+test a_manifest_carries_the_immediate_effects_admitted_before_it ... ok
+test a_mount_that_fails_to_adopt_never_repeats_the_outbox ... ok
+test a_rejected_entry_stops_being_undelivered_but_a_failed_one_stays ... ok
+test a_promotion_that_supersedes_a_draft_hands_over_its_effects ... ok
+test a_late_write_to_a_file_another_sandbox_committed_conflicts ... ok
+test abort_discards_uncommitted_writes ... ok
+test abort_returns_transient_scratch_to_the_last_commit ... ok
+test an_entry_a_fork_tried_to_deliver_keeps_its_key_once_promoted ... ok
+test a_staged_fetch_is_retried_unless_the_receiver_refuses_the_request ... ok
+test an_in_memory_prune_keeps_a_drafts_base ... ok
+test another_transaction_outcome_neither_retries_nor_consumes_our_outbox ... ok
+test an_in_memory_draft_swaps_in_and_its_files_commit ... ok
+test checkpoint_refuses_while_calls_are_pending_but_commit_does_not ... ok
+test commit_retains_every_adoption_and_base_protection_failure ... ok
+test any_object_store_backs_durable_versions ... ok
+test creating_the_same_name_conflicts ... ok
+test descriptors_keep_working_across_commit ... ok
+test failed_deliveries_are_retried_without_rewriting_the_commit ... ok
+test first_commit_wins_rejects_any_concurrent_commit ... ok
+test forks_share_files_and_promotion_is_first_commit_wins ... ok
+test commit_publishes_every_mount_in_one_manifest ... ok
+test forks_start_with_empty_transient_scratch ... ok
+test imported_generations_report_publication_and_base_protection_failures ... ok
+test known_linked_estale_is_not_retried_or_requeued ... ok
+test machines_with_the_same_context_name_never_share_a_delivery_key ... ok
+test guest_writes_survive_a_commit_that_rebased_onto_another_sandbox ... ok
+test open_unlinked_files_survive_commit_but_are_never_published ... ok
+test post_link_adoption_failure_identifies_committed_outcome ... ok
+test parallel_agents_writing_different_files_both_commit ... ok
+test pruning_a_log_in_memory_keeps_what_is_pinned ... ok
+test guest_writes_between_staging_and_the_new_base_survive_the_commit ... ok
+test rebased_commits_check_out_the_merged_tree ... ok
+test promoting_a_fork_delivers_its_outbox_once_from_the_parent ... ok
+test receipt_only_hosts_retain_entries_until_a_publisher_delivers_them ... ok
+test staged_fetches_are_sent_after_commit_with_an_idempotency_key ... ok
+test stale_reads_conflict ... ok
+test transient_scratch_outlives_commits_but_no_checkpoint_contains_it ... ok
+test writing_the_same_file_conflicts_and_keeps_the_loser_staged ... ok
+
+test result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contained.rs (target/release/build/pocket-sandbox/3934effe93b2148a/out/contained-3934effe93b2148a)
+
+running 2 tests
+test a_contained_sandbox_cannot_deliver_its_own_outbox ... ok
+test a_contained_sandbox_refuses_what_it_cannot_undo ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cutoff.rs (target/release/build/pocket-sandbox/40883f54d0242fe4/out/cutoff-40883f54d0242fe4)
+
+running 3 tests
+test each_cutoff_takes_away_more ... ok
+test a_cut_wakes_a_blocked_read ... ok
+test a_cut_wakes_a_read_blocked_on_another_thread ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/disk.rs (target/release/build/pocket-sandbox/2fe76696760c975b/out/disk-2fe76696760c975b)
+
+running 45 tests
+test a_draft_or_reply_that_would_not_read_back_is_refused_and_the_slot_keeps_what_it_had ... ok
+test a_filesystem_draft_left_behind_by_a_crash_is_ignored_once_the_head_moves ... ok
+test a_filesystem_draft_pins_its_base_and_an_unknown_format_is_refused ... ok
+test a_generation_that_would_not_read_back_is_refused_and_the_store_still_collects ... ok
+test a_deleted_context_is_gone_and_a_busy_one_is_refused ... ok
+test a_lease_nobody_holds_belongs_to_a_dead_process ... ok
+test a_fork_whose_head_is_legacy_promotes ... ok
+test a_fork_on_disk_remembers_its_parent_after_reopening ... ok
+test a_legacy_draft_without_unstaged_mounts_swaps_in ... ok
+test a_pinned_image_outlives_collection_until_its_lease_ends ... ok
+test a_manifest_missing_a_list_that_may_be_empty_still_reads_but_not_one_missing_effects ... ok
+test a_rejected_entry_on_disk_is_never_undelivered_again ... ok
+test a_log_on_disk_keeps_its_incarnation_and_a_recreated_one_gets_a_new_one ... ok
+test a_swap_that_is_stale_and_misnumbered_is_stale_in_every_log ... ok
+test a_staged_tree_a_commit_keeps_as_its_base_survives_collection ... ok
+test an_unknown_manifest_format_is_a_clear_error_and_the_collector_keeps_what_it_names ... ok
+test collect_waits_out_the_default_grace_period ... ok
+test agents_in_separate_processes_merge_or_conflict ... ok
+test collection_keeps_every_generation_fork_and_checkpoint_image ... ok
+test collection_refuses_unknown_page_versions_without_removing_objects ... ok
+test collection_removes_old_unreachable_objects_and_keeps_young_ones ... ok
+test a_live_working_trees_base_survives_pruning_and_collection ... ok
+test collection_skips_versions_that_live_elsewhere_but_stops_on_bad_records ... ok
+test corrupted_objects_are_detected ... ok
+test committed_files_survive_reopening_the_store ... ok
+test delivery_progress_survives_reopening ... ok
+test current_formats_require_mount_bindings_before_publication ... ok
+test filesystem_drafts_need_the_current_base_and_a_generation_clears_them ... ok
+test imported_blocks_remain_sparse_across_store_instances ... ok
+test legacy_mount_records_restore_and_new_captures_write_format_two ... ok
+test memory_filesystem_drafts_follow_the_same_rules ... ok
+test forks_promote_on_disk_with_first_commit_wins ... ok
+test names_that_differ_only_in_case_never_share_a_context ... ok
+test mixed_case_names_a_store_made_before_lowercase_still_keep_their_data ... ok
+test promoting_a_fork_on_disk_takes_over_its_undelivered_outbox ... ok
+test promotion_preserves_an_unreadable_draft_and_the_childs_outbox ... ok
+test pruning_keeps_what_is_pinned_and_moves_effects_forward ... ok
+test superseding_commit_preserves_an_unreadable_draft ... ok
+test the_generation_file_is_the_compare_and_swap ... ok
+test unchanged_files_are_stored_once ... ok
+test what_a_failed_commit_staged_survives_collection_until_it_is_let_go ... ok
+test writing_an_old_object_again_protects_it_from_collection ... ok
+test collection_keeps_files_that_only_a_metadata_page_refers_to ... ok
+test two_forks_to_one_name_leave_one_winner_and_one_eexist ... ok
+test a_successful_pin_survives_concurrent_pruning ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.14s
+
+     Running tests/exec_mounts.rs (target/release/build/pocket-sandbox/073e430e23c65968/out/exec_mounts-073e430e23c65968)
+
+running 5 tests
+test naming_a_path_with_nothing_mounted_fails_the_build ... ok
+test a_script_cannot_reach_an_interpreter_on_a_noexec_mount ... ok
+test no_mount_allows_exec_by_default ... ok
+test only_the_mounts_named_allow_exec ... ok
+test the_root_allows_exec_when_named ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/file_locks.rs (target/release/build/pocket-sandbox/e5f8154f4992492d/out/file_locks-e5f8154f4992492d)
+
+running 4 tests
+test file_lock_upgrades_and_partial_unlocks_preserve_other_ranges ... ok
+test file_locks_follow_backend_identity_and_last_duplicate_close ... ok
+test abandoned_programs_close_locking_descriptors_without_unlocking_children ... ok
+test held_file_locks_refuse_checkpoint_draft_and_swap_before_publication ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/flush.rs (target/release/build/pocket-sandbox/74bb47dd39ef6129/out/flush-74bb47dd39ef6129)
+
+running 17 tests
+test a_zero_interval_is_refused ... ok
+test a_draft_is_not_recovered_into_a_different_mount_binding ... ok
+test a_commit_supersedes_the_filesystem_draft ... ok
+test a_swap_in_replaces_recovered_files_its_draft_left_unchanged ... ok
+test abort_discards_a_persisted_filesystem_draft ... ok
+test flush_and_close_flushes_and_closes_every_clone ... ok
+test invalid_checkpoint_kernel_preserves_dirty_files_and_the_recoverable_draft ... ok
+test periodic_writeback_runs_when_ticked ... ok
+test invalid_execution_draft_kernel_does_not_replace_dirty_files ... ok
+test newer_files_are_never_restored_under_an_older_engine ... ok
+test recovered_files_outlive_a_stale_draft ... ok
+test restore_process_without_a_checkpoint_keeps_the_recovered_files ... ok
+test sync_recovers_uncommitted_files_without_advancing_the_head ... ok
+test selecting_a_checkpoint_discards_the_recovered_draft ... ok
+test threshold_writeback_persists_without_an_explicit_sync ... ok
+test ticks_return_once_the_sandbox_is_gone ... ok
+test writes_below_the_threshold_wait_for_a_flush ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests/guest_reads.rs (target/release/build/pocket-sandbox/3ba282a544f5e0a4/out/guest_reads-3ba282a544f5e0a4)
+
+running 6 tests
+test a_copy_over_a_file_on_another_mount_replaces_it ... ok
+test a_file_larger_than_a_chunk_copies_whole ... ok
+test a_guests_read_file_stops_at_its_call_data_limit_and_the_hosts_doesnt ... ok
+test copying_a_file_onto_itself_leaves_it_as_it_was ... ok
+test copying_a_host_file_onto_itself_through_another_mount_leaves_it_whole ... ok
+test a_read_returns_no_more_than_the_most_one_read_may ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running tests/guest_values.rs (target/release/build/pocket-sandbox/1c689eec97fb93ac/out/guest_values-1c689eec97fb93ac)
+
+running 7 tests
+test a_method_or_header_name_that_is_not_an_http_token_is_refused ... ok
+test a_url_that_is_not_http_or_a_header_value_with_a_line_break_is_refused ... ok
+test a_held_call_is_released_by_its_ticket_not_by_its_id ... ok
+test a_network_that_honors_keys_lets_a_keyed_post_be_sent_again ... ok
+test policy_sees_the_method_and_header_names_that_run ... ok
+test policy_sees_the_url_that_runs ... ok
+test an_approved_post_with_a_guest_idempotency_key_is_not_sent_again_after_a_swap ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/heap_size.rs (target/release/build/pocket-sandbox/a343bd2d9c5bb56a/out/heap_size-a343bd2d9c5bb56a)
+
+running 8 tests
+test errors_are_charged_with_their_transactions ... ok
+test guest_requests_are_charged_at_least_their_heap ... ok
+test replies_are_charged_at_least_their_heap ... ok
+test json_is_charged_at_least_its_heap_however_it_arrives ... ok
+test strings_and_byte_vectors_are_charged_what_they_hold ... ok
+test maps_are_charged_at_least_their_nodes ... ok
+test stored_records_are_charged_at_least_their_heap ... ok
+test host_values_are_charged_at_least_their_heap ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+
+     Running tests/held_bytes.rs (target/release/build/pocket-sandbox/6b34e8c30b745a8d/out/held_bytes-6b34e8c30b745a8d)
+
+running 5 tests
+test a_blocking_call_past_the_budget_is_refused_and_the_host_gets_its_arguments_charged ... ok
+test writes_a_slow_mount_has_not_taken_stay_charged ... ok
+test cancelled_waits_for_a_child_leave_no_wakers_behind ... ok
+test cancelled_pipe_reads_and_polls_leave_no_wakers_behind ... ok
+test held_tool_calls_hold_no_more_than_they_are_charged ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+     Running tests/huge_offsets.rs (target/release/build/pocket-sandbox/b9c18c0bfefba5b0/out/huge_offsets-b9c18c0bfefba5b0)
+
+running 1 test
+test huge_offsets_and_sizes_fail_with_efbig_and_change_nothing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/identity.rs (target/release/build/pocket-sandbox/059f11581fc6f76f/out/identity-059f11581fc6f76f)
+
+running 2 tests
+test sandbox_identity_distinguishes_incarnations_and_accepts_clones ... ok
+test program_identity_does_not_retain_sandbox_state ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/kernel.rs (target/release/build/pocket-sandbox/40ba6ab201d7b513/out/kernel-40ba6ab201d7b513)
+
+running 14 tests
+test fetch_methods_map_to_effect_classes ... ok
+test host_calls_must_use_a_declared_effect ... ok
+test a_request_for_random_bytes_is_answered_in_bounded_pieces ... ok
+test list_filters_tools_by_namespace ... ok
+test ready_backends_complete_inline ... ok
+test repeated_response_headers_survive ... ok
+test slow_calls_are_pending_and_can_be_canceled ... ok
+test staged_host_calls_land_in_the_outbox ... ok
+test node_fs_errors_carry_posix_codes ... ok
+test file_descriptors_work_from_javascript ... ok
+test node_fs_sync_and_async_share_one_namespace ... ok
+test trace_and_connect_are_denied_and_effects_cannot_be_lowered ... ok
+test wait_without_children_is_echild ... ok
+test timers_are_driven_by_the_run_loop ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/kernel_state.rs (target/release/build/pocket-sandbox/aca6d67bbc7957ac/out/kernel_state-aca6d67bbc7957ac)
+
+running 15 tests
+test a_file_deleted_while_open_survives_a_checkpoint_restore ... ok
+test a_draft_without_kernel_state_swaps_in_to_a_fresh_process ... ok
+test a_deleted_working_directory_cannot_be_captured ... ok
+test a_kernel_state_from_a_later_version_is_refused ... ok
+test a_file_deleted_while_open_survives_a_swap_in ... ok
+test a_live_host_file_cannot_be_captured_for_execution ... ok
+test a_pipe_read_waiting_at_the_draft_is_issued_again ... ok
+test a_pipe_whose_write_end_was_closed_reads_to_the_end_after_a_swap_in ... ok
+test a_plain_commit_saves_no_kernel_state ... ok
+test descriptors_pipes_and_cwd_survive_a_checkpoint_and_restore ... ok
+test descriptors_pipes_and_cwd_survive_a_draft_and_swap_in ... ok
+test a_renamed_directory_descriptor_survives_capture ... ok
+test a_directory_deleted_while_open_cannot_be_captured ... ok
+test orphan_recovery_avoids_guest_names_and_preserves_the_effect_sequence ... ok
+test files_deleted_while_open_that_hold_more_than_the_limit_fail_a_draft_or_checkpoint ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.68s
+
+     Running tests/limits.rs (target/release/build/pocket-sandbox/ad9564de7ed9c27c/out/limits-ad9564de7ed9c27c)
+
+running 17 tests
+test a_call_id_in_flight_cannot_be_submitted_again ... ok
+test a_child_that_exits_with_a_call_in_flight_does_not_keep_the_sandbox ... ok
+test a_fetch_response_stays_charged_until_its_reply_is_taken ... ok
+test a_file_read_takes_its_length_out_of_the_byte_limit_and_a_pipe_read_doesnt ... ok
+test a_sandbox_dropped_with_a_call_in_flight_is_freed ... ok
+test a_fetch_reads_its_response_against_the_process_budget ... ok
+test a_sandbox_refuses_children_past_its_process_limit ... ok
+test held_calls_count_against_the_limits ... ok
+test calls_in_flight_are_capped_and_room_returns_when_one_finishes ... ok
+test a_read_file_takes_its_reply_out_of_the_byte_limit ... ok
+test one_batch_of_replies_holds_no_more_than_the_byte_limit ... ok
+test output_is_bounded_and_taking_it_empties_the_buffer ... ok
+test pending_writes_cannot_hold_more_than_the_byte_limit ... ok
+test one_call_larger_than_the_limit_runs_when_nothing_else_is_in_flight ... ok
+test held_fetches_are_charged_what_their_headers_take_in_memory ... ok
+test the_outbox_counts_against_the_sandbox_and_a_commit_makes_room ... ok
+test a_held_tool_call_counts_its_arguments_until_it_is_rejected ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/log_contract.rs (target/release/build/pocket-sandbox/b7d0ab2c6ef956d2/out/log_contract-b7d0ab2c6ef956d2)
+
+running 19 tests
+test a_live_original_owner_records_cancelled_effects_once ... ok
+test cancelled_drafts_never_reissue_original_calls ... ok
+test cancellation_tombstones_reject_invalid_formats_and_executable_state ... ok
+test independently_opened_directory_stores_accept_their_children ... ok
+test directory_aliases_accept_their_children ... ok
+test memory_draft_cancellation_retains_effects_atomically ... ok
+test memory_fork_at_and_prune_keep_every_successfully_selected_generation ... ok
+test memory_fork_at_never_succeeds_without_its_requested_generation ... ok
+test memory_fork_at_preserves_its_origin_without_copying_the_outbox ... ok
+test memory_fork_does_not_return_an_empty_child_after_pruning ... ok
+test memory_fork_of_an_empty_parent_can_be_promoted ... ok
+test memory_logs_with_matching_names_cannot_promote_foreign_children ... ok
+test memory_parent_clones_accept_their_own_children ... ok
+test logs_of_different_stores_dont_promote_into_each_other ... ok
+test directory_logs_with_matching_names_cannot_promote_foreign_children ... ok
+test the_memory_log_keeps_the_log_contract ... ok
+test retargeted_directory_aliases_do_not_accept_foreign_children ... ok
+test directory_draft_cancellation_retains_effects_atomically ... ok
+test the_directory_log_keeps_the_log_contract ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+
+     Running tests/mount_recovery.rs (target/release/build/pocket-sandbox/289bf643449ffc45/out/mount_recovery-289bf643449ffc45)
+
+running 9 tests
+test mount_binding_names_are_validated ... ok
+test a_mount_added_after_a_checkpoint_starts_with_nothing_saved ... ok
+test restore_rejects_missing_saved_files_and_duplicate_mounts ... ok
+test restore_selects_saved_image_instead_of_current_branch_head ... ok
+test mounts_with_nothing_saved_can_be_dropped ... ok
+test restore_validates_provider_identity_version_permissions_and_fork_policy ... ok
+test transient_descriptors_and_working_directories_are_rejected ... ok
+test unused_transient_mount_is_recreated_empty_with_its_binding ... ok
+test live_mounts_are_rejected_only_under_a_descriptor_or_working_directory ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/path_limits.rs (target/release/build/pocket-sandbox/19e276239383819d/out/path_limits-19e276239383819d)
+
+running 6 tests
+test parents_cross_mounts_and_absolute_and_relative_symlinks ... ok
+test a_mounted_cwd_keeps_working_after_its_mount_ancestor_is_removed ... ok
+test paths_at_the_limit_and_repeated_dots_still_resolve ... ok
+test paths_over_4096_bytes_are_rejected_before_lookup_or_creation ... ok
+test symlink_targets_and_expanded_pending_paths_are_bounded ... ok
+test parent_walks_use_linear_filesystem_lookups ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/poll.rs (target/release/build/pocket-sandbox/2204ca2d3863bb0f/out/poll-2204ca2d3863bb0f)
+
+running 11 tests
+test a_virtual_poll_expires_without_spinning_on_the_host_deadline ... ok
+test native_poll_deadlines_reach_the_sliced_driver ... ok
+test ready_descriptors_take_priority_over_virtual_poll_deadlines ... ok
+test submitted_virtual_polls_advance_to_the_exact_deadline ... ok
+test unreadable_pipes_expire_and_invalid_descriptors_do_not_advance_time ... ok
+test virtual_poll_deadlines_preserve_nanoseconds_and_never_rewind ... ok
+test concurrent_virtual_polls_and_timers_never_rewind_time ... ok
+test virtual_polls_accept_deadlines_beyond_the_host_instant_range ... ok
+test virtual_polls_without_deadlines_wait_for_descriptor_readiness ... ok
+test native_poll_waits_for_its_monotonic_deadline ... ok
+test javascript_block_and_submit_share_virtual_poll_expiry ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/presence.rs (target/release/build/pocket-sandbox/b750bbde5317bb87/out/presence-b750bbde5317bb87)
+
+running 7 tests
+test carrying_on_after_a_draft_cancels_it_and_lets_approvals_through ... ok
+test a_held_call_approved_on_a_sandbox_the_agent_left_runs_only_where_it_was_swapped_in ... ok
+test a_reply_the_keeper_holds_unsaved_is_charged_until_it_is_let_go ... ok
+test carrying_on_fails_once_a_swap_in_took_the_draft ... ok
+test nothing_acts_on_a_sandbox_after_it_is_abandoned ... ok
+test the_engine_carrying_on_after_a_draft_lets_approvals_through ... ok
+test a_tool_calls_writes_racing_a_draft_are_each_in_the_draft_or_refused ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/process_driver.rs (target/release/build/pocket-sandbox/e6fd6a1330ecc141/out/process_driver-e6fd6a1330ecc141)
+
+running 2 tests
+test a_driver_retains_old_process_reservations_when_attaching ... ok
+test cloned_process_handles_share_one_driver_reservation ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/read_file_limits.rs (target/release/build/pocket-sandbox/d0c699ff4665885a/out/read_file_limits-d0c699ff4665885a)
+
+running 6 tests
+test read_file_rejects_growth_past_the_exact_limit ... ok
+test read_file_preserves_read_errors_before_and_at_the_limit ... ok
+test read_file_rejects_oversized_metadata_before_reading ... ok
+test read_file_accepts_exact_limits_and_larger_or_absent_limits ... ok
+test read_file_rejects_stale_sizes_without_reading_the_rest ... ok
+test read_file_zero_limit_accepts_only_empty_files ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/recovery_process.rs (target/release/build/pocket-sandbox/f8a8df920e1caf48/out/recovery_process-f8a8df920e1caf48)
+
+running 4 tests
+test recovery_writer ... ok
+test checkpoint_rng_resumes_across_process_exit ... ok
+test an_unlinked_open_file_and_shared_offset_survive_process_exit ... ok
+test guest_sync_survives_process_exit_without_a_commit_or_close ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/redraft.rs (target/release/build/pocket-sandbox/36bc0fa6888a75e1/out/redraft-36bc0fa6888a75e1)
+
+running 5 tests
+test a_reply_the_engine_took_is_not_carried ... ok
+test a_staged_call_released_before_a_draft_is_staged_once ... ok
+test a_staged_call_issued_again_and_answered_before_a_second_draft_is_staged_once ... ok
+test a_reply_the_keeper_saved_survives_a_second_draft ... ok
+test an_unknown_outcome_survives_a_second_draft ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/resident.rs (target/release/build/pocket-sandbox/0ca4dd7fa4148eaa/out/resident-0ca4dd7fa4148eaa)
+
+running 7 tests
+test an_immediate_call_the_effect_log_has_no_room_for_is_refused_until_a_commit ... ok
+test deserialized_draft_effects_are_counted_after_swap_in ... ok
+test staged_values_are_counted_once_across_sandbox_handles ... ok
+test every_kept_effect_record_is_counted ... ok
+test alternating_writes_to_an_immediate_mount_cannot_grow_the_effect_log_past_the_budget ... ok
+test writes_leave_one_record_for_a_run_and_none_once_committed ... ok
+test tool_arguments_are_not_kept ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/resources.rs (target/release/build/pocket-sandbox/4b33c332ce1de86f/out/resources-4b33c332ce1de86f)
+
+running 13 tests
+test copying_a_directory_into_itself_by_relative_path_is_einval ... ok
+test a_child_cannot_be_given_more_fds_than_the_cap ... ok
+test copying_a_directory_into_itself_is_einval ... ok
+test copying_beside_or_out_of_a_directory_still_works ... ok
+test copying_into_a_symlink_that_leads_back_into_the_tree_is_einval ... ok
+test fds_are_allocated_lowest_first_after_closes ... ok
+test host_files_cannot_be_made_sparse_by_writing_far_past_the_end ... ok
+test host_files_cannot_be_made_sparse_and_enormous ... ok
+test opening_past_the_fd_cap_is_emfile ... ok
+test whole_file_reads_do_not_trust_the_reported_size ... ok
+test copying_a_deep_tree_does_not_recurse ... ok
+test a_directory_of_many_entries_copies_across_pages ... ok
+test host_open_capacity_failure_does_not_truncate_existing_files ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.02s
+
+     Running tests/respelled.rs (target/release/build/pocket-sandbox/23ecd851836bbc7e/out/respelled-23ecd851836bbc7e)
+
+running 10 tests
+test a_mount_hides_a_host_directory_spelled_differently_below_the_root ... ok
+test a_name_that_only_folds_like_a_mount_point_is_its_own_where_names_do_not_fold ... ok
+test a_hard_link_to_a_file_a_mount_hides_leads_to_the_mount ... ok
+test a_mount_hides_a_host_directory_spelled_differently_from_its_mount_point ... ok
+test a_mount_hides_a_host_directory_made_after_it_under_another_spelling ... ok
+test another_spelling_of_a_mount_point_is_the_mount ... ok
+test changing_a_symlink_without_following_it_leaves_what_it_points_to_alone ... ok
+test removing_a_directory_that_holds_what_a_mount_hides_is_refused ... ok
+test a_renamed_parent_of_a_mount_point_still_leads_to_the_mount ... ok
+test a_symlink_to_what_a_mount_hides_leads_to_the_mount ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/runtime_state.rs (target/release/build/pocket-sandbox/2183e501932bc8a6/out/runtime_state-2183e501932bc8a6)
+
+running 14 tests
+test a_draft_preserves_rng_and_virtual_time_without_builder_configuration ... ok
+test a_finished_root_restores_without_becoming_a_live_process ... ok
+test a_native_sandbox_returns_to_native_time_after_a_virtual_restore ... ok
+test a_restore_never_reissues_a_pid_this_sandbox_gave_out ... ok
+test a_virtual_destination_keeps_its_own_clock_when_the_saved_one_was_native ... ok
+test a_virtual_destination_never_moves_monotonic_time_backwards ... ok
+test exhausted_effect_identities_fail_without_reusing_a_sequence ... ok
+test checkpoint_effect_sequences_continue_and_delivery_retries_keep_their_identity ... ok
+test exited_children_parentage_and_pid_allocation_survive_recovery ... ok
+test exhausted_process_ids_fail_without_wrapping_or_replacing_an_entry ... ok
+test native_monotonic_time_resumes_from_capture_and_realtime_follows_the_host ... ok
+test restored_clocks_saturate_without_moving_backwards ... ok
+test legacy_kernel_state_remains_readable_and_invalid_runtime_is_rejected ... ok
+test seeded_entropy_continues_after_reopened_checkpoint_and_fork ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/stdio.rs (target/release/build/pocket-sandbox/cedc157f6191527a/out/stdio-cedc157f6191527a)
+
+running 7 tests
+test closing_the_read_end_gives_the_writer_epipe ... ok
+test a_child_redirected_to_a_pipe_reaches_its_parent_and_not_the_host ... ok
+test stdin_is_at_end_of_file_and_stdio_still_looks_like_a_terminal ... ok
+test a_child_inheriting_stdout_writes_to_the_same_stream_in_order ... ok
+test interleaved_output_keeps_its_order_on_each_stream ... ok
+test several_mib_in_one_write_is_taken_whole ... ok
+test stdout_never_blocks_through_either_calling_convention ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/store_faults.rs (target/release/build/pocket-sandbox/6775e9e9445346f5/out/store_faults-6775e9e9445346f5)
+
+running 4 tests
+test a_failed_manifest_sync_says_the_generation_may_be_linked_without_requeuing_outbox ... ok
+test a_draft_whose_sync_fails_is_still_the_sandboxs_own ... ok
+test a_draft_swapped_in_during_a_collection_keeps_its_files ... ok
+test cancelled_effect_history_preserves_filesystem_draft_through_reopen_and_collection ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+     Running tests/tool_names.rs (target/release/build/pocket-sandbox/07b561abd6076ade/out/tool_names-07b561abd6076ade)
+
+running 3 tests
+test duplicate_tool_names_are_rejected ... ok
+test fetch_is_reserved_for_network_delivery ... ok
+test distinct_names_preserve_the_host_descriptors ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/vfs.rs (target/release/build/pocket-sandbox/b1a0aa0ef4e22039/out/vfs-b1a0aa0ef4e22039)
+
+running 38 tests
+test a_second_mount_at_a_path_fails_rather_than_replacing_the_first ... ok
+test admitted_controls_keep_their_effect_even_if_the_backend_fails ... ok
+test append_and_seek_share_one_open_file_through_dup ... ok
+test atomic_writes_replace_the_node_and_keep_the_mode ... ok
+test checkout_replacing_an_open_file_keeps_the_old_contents ... ok
+test child_processes_cannot_mark_content_addressed_memory ... ok
+test closing_an_fd_mid_read_forgets_the_file_when_the_read_ends ... ok
+test content_addressed_controls_allow_guest_reads_and_host_mutations ... ok
+test controls_reach_the_backend_of_the_mount_holding_the_path ... ok
+test cwd_is_a_directory_node ... ok
+test directory_fds_anchor_relative_paths_across_renames ... ok
+test guests_cannot_enable_content_addressed_merge_rules ... ok
+test guest_control_cannot_disable_conflicting_write_validation ... ok
+test hard_links_share_a_node ... ok
+test held_controls_still_need_effect_admission_after_release ... ok
+test memory_stamps_times_from_the_sandbox_clock ... ok
+test mkdir_under_a_file_is_enotdir ... ok
+test mkdir_without_a_parent_is_enoent ... ok
+test mount_paths_must_be_absolute ... ok
+test policy_can_deny_guest_controls_by_name ... ok
+test open_fds_follow_the_file_across_rename ... ok
+test readdir_pages_with_a_cursor ... ok
+test readdir_with_a_limit_of_zero_still_returns_one_entry_per_page ... ok
+test recursive_mkdir_creates_every_parent ... ok
+test released_guest_controls_cannot_mark_content_addressed_memory ... ok
+test removing_a_directory_hides_its_subtree ... ok
+test reserved_operations_return_enosys ... ok
+test rename_modes_follow_linux_semantics ... ok
+test set_attr_honours_now_and_omit ... ok
+test staged_writes_leave_no_effect_record ... ok
+test stat_is_stable_and_writes_advance_timestamps ... ok
+test symlinks_resolve_and_loops_are_caught ... ok
+test the_host_has_its_own_descriptors_and_directory ... ok
+test undeclared_controls_are_refused_before_execution_when_contained ... ok
+test unlink_rejects_directories_at_call_time ... ok
+test unlinked_files_stay_readable_through_open_fds ... ok
+test writes_need_their_parent_directory ... ok
+test host_directories_mount_read_only ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/waker.rs (target/release/build/pocket-sandbox/107f692f12941704/out/waker-107f692f12941704)
+
+running 4 tests
+test a_call_can_reach_its_own_process_while_it_is_polled ... ok
+test ready_leaves_the_schedulers_waker_in_place ... ok
+test wait_returns_when_a_call_finishes_on_another_thread ... ok
+test wait_leaves_the_schedulers_waker_in_place ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/wasm_images.rs (target/release/build/pocket-sandbox/7b5437dde16739f0/out/wasm_images-7b5437dde16739f0)
+
+running 8 tests
+test a_changed_image_is_not_the_one_the_host_named ... ok
+test a_script_that_names_a_wasm_interpreter_is_held_to_the_same_rule ... ok
+test a_digest_names_an_image_as_well_as_its_bytes ... ok
+test guest_wasm_runs_when_the_host_allows_it ... ok
+test no_wasm_runs_unless_the_host_named_it ... ok
+test only_the_named_image_runs_wherever_it_is ... ok
+test trust_granted_after_the_build_lasts_with_the_log ... ok
+test an_image_too_large_to_exec_is_refused_before_it_is_read ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/writeback_race.rs (target/release/build/pocket-sandbox/e5f80f916996815f/out/writeback_race-e5f80f916996815f)
+
+running 9 tests
+test a_live_mount_sync_calls_its_backend_without_flushing_versioned_mounts ... ok
+test a_failed_threshold_flush_leaves_the_write_and_reports_the_error ... ok
+test a_guest_sync_rejects_a_versioned_mount_without_restore ... ok
+test a_write_that_completes_after_flush_stays_due_for_threshold_writeback ... ok
+test contended_threshold_writeback_does_not_block_the_guest ... ok
+test bytes_written_after_a_flush_staged_stay_due ... ok
+test guest_sync_propagates_unsupported_draft_save_and_recovers_after_retry ... ok
+test guest_sync_propagates_unsupported_stage_and_recovers_after_retry ... ok
+test guest_sync_propagates_unsupported_staged_marker_and_recovers_after_retry ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running unittests src/lib.rs (target/release/build/pocket-store/27736638e9b41473/out/pocket_store-27736638e9b41473)
+
+running 36 tests
+test calls::tests::a_guest_idempotency_key_does_not_make_an_immediate_call_reissuable ... ok
+test calls::tests::a_held_call_is_reissuable_and_an_unadmitted_one_is_not ... ok
+test calls::tests::every_class_but_a_non_idempotent_immediate_call_is_reissuable ... ok
+test calls::tests::a_record_keeps_a_digest_of_the_arguments_and_absorbs_repeats ... ok
+test calls::tests::other_requests_keep_no_copy_and_are_never_reissuable ... ok
+test calls::tests::records_written_with_whole_inputs_still_read ... ok
+test disk::replies::tests::corrupt_reply_blocks_restore_and_take_and_changes_nothing ... ok
+test disk::replies::tests::cancellation_keeps_effect_history_and_releases_saved_replies ... ok
+test disk::replies::tests::draft_read_waits_for_reply_directory_replacement ... ok
+test disk::replies::tests::concurrent_reply_writers_keep_every_reply ... ok
+test disk::replies::tests::failed_reply_migration_preserves_legacy_data_and_retry_cleans_staging ... ok
+test disk::replies::tests::failed_append_preserves_acknowledged_replies ... ok
+test disk::replies::tests::new_reply_storage_fails_closed_for_old_readers_and_unknown_versions ... ok
+test disk::replies::tests::reply_frames_reject_truncation_unknown_versions_and_invalid_lengths ... ok
+test disk::replies::tests::legacy_replies_migrate_and_round_trip_in_order ... ok
+test disk::replies::tests::replacement_and_cancellation_do_not_reuse_old_reply_directories ... ok
+test disk::replies::tests::saved_binary_reply_storage_stays_close_to_payload_size ... ok
+test disk::replies::tests::saving_another_reply_does_not_rewrite_the_draft ... ok
+test disk::replies::tests::obsolete_reply_cleanup_failure_does_not_fail_a_committed_take_or_replacement ... ok
+test disk::tests::a_directory_whose_sync_failed_is_synced_again ... ok
+test disk::replies::tests::unconfirmed_replacement_keeps_old_replies_until_a_successful_retry ... ok
+test disk::tests::a_context_another_store_deleted_is_created_again ... ok
+test disk::tests::a_failed_manifest_sync_says_the_generation_may_be_linked ... ok
+test disk::tests::a_failed_delivery_sync_is_an_error ... ok
+test disk::tests::a_failed_object_sync_is_an_error_and_leaves_nothing_behind ... ok
+test disk::tests::a_held_body_written_as_an_array_of_numbers_still_reads ... ok
+test disk::tests::a_collection_keeps_what_a_newer_generation_names_and_goes_on ... ok
+test disk::tests::a_linked_promotion_keeps_child_delivery_until_durability_is_confirmed ... ok
+test disk::tests::a_prune_keeps_the_fields_a_newer_version_wrote_in_what_it_rewrites ... ok
+test disk::tests::bytes_an_earlier_version_wrote_as_numbers_read_as_base64_and_nothing_else_does ... ok
+test disk::tests::a_prune_rewrites_what_an_earlier_version_of_this_format_wrote ... ok
+test disk::tests::a_promotion_whose_markers_fail_still_returns_its_generation ... ok
+test disk::tests::an_object_already_there_is_synced_before_it_is_reused ... ok
+test disk::tests::cancellation_write_failure_preserves_the_original_draft ... ok
+test disk::tests::cancellation_sync_failure_retains_history_and_can_retry ... ok
+test disk::tests::held_bodies_are_written_compactly_and_read_back ... ok
+
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+     Running tests/fixtures.rs (target/release/build/pocket-store/8852da839b6ed740/out/fixtures-8852da839b6ed740)
+
+running 9 tests
+test a_draft_keeps_every_field_this_version_does_not_know_when_cancelled_or_given_a_reply ... ok
+test a_promotion_keeps_every_field_this_version_does_not_know ... ok
+test a_fork_keeps_every_field_this_version_does_not_know ... ok
+test a_collection_never_fails_on_a_fixture_and_keeps_what_each_names ... ok
+test a_prune_keeps_every_field_this_version_does_not_know ... ok
+test this_version_writes_the_current_fixtures_byte_for_byte ... ok
+test records_a_newer_version_wrote_read_as_a_clear_error ... ok
+test every_writer_refuses_a_record_a_newer_version_wrote_and_leaves_it_as_it_was ... ok
+test every_fixture_reads_as_what_it_holds ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+
+     Running tests/mixed_versions.rs (target/release/build/pocket-store/fc2cf21384ddab90/out/mixed_versions-fc2cf21384ddab90)
+
+running 13 tests
+test a_collection_keeps_what_a_live_lease_names_in_a_field_this_version_lacks ... ok
+test a_draft_a_newer_version_wrote_is_not_taken_or_replaced ... ok
+test a_collection_keeps_what_a_draft_names_in_a_field_this_version_lacks ... ok
+test a_collection_keeps_an_object_a_newer_record_names_by_a_map_key ... ok
+test a_generation_a_newer_version_wrote_is_not_forked_or_pruned ... ok
+test a_fork_carries_fields_this_version_does_not_know ... ok
+test a_guest_string_naming_a_tree_with_missing_pages_does_not_stop_a_collection ... ok
+test a_guest_string_naming_a_malformed_page_table_does_not_stop_a_collection ... ok
+test a_prune_carries_fields_a_newer_version_wrote_that_look_like_old_ones ... ok
+test a_prune_carries_fields_this_version_does_not_know_in_folded_effects ... ok
+test a_promotion_carries_fields_this_version_does_not_know ... ok
+test cancelling_a_draft_carries_fields_this_version_does_not_know ... ok
+test saving_a_reply_carries_fields_this_version_does_not_know ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+     Running unittests src/lib.rs (target/release/build/pocket-vfs/2855ef7a84dc2eff/out/pocket_vfs-2855ef7a84dc2eff)
+
+running 35 tests
+test blocking::tests::a_panic_on_the_caller_thread_doesnt_leave_it_marked_as_on_the_pool ... ok
+test blocking::tests::an_inline_pool_runs_a_job_on_the_caller ... ok
+test blocking::tests::a_job_no_thread_can_run_runs_on_the_caller_rather_than_never ... ok
+test blocking::tests::a_panicking_operation_reports_its_message ... ok
+test budget::tests::failed_resize_preserves_the_existing_reservation ... ok
+test budget::tests::persistence_permits_are_shared_and_returned_on_drop ... ok
+test host_dir::tests::a_guest_cannot_make_a_host_file_executable ... ok
+test host_dir::tests::a_file_that_can_be_written_but_not_read_still_opens_for_writing ... FAILED
+test host_dir::tests::a_host_executable_file_stays_executable ... ok
+test host_dir::tests::a_refused_truncate_changes_nothing_else ... ok
+test host_dir::tests::a_held_file_is_read_and_written_through_its_handle ... ok
+test host_dir::tests::active_files_stay_held_until_the_last_close ... ok
+test host_dir::tests::a_symlink_climbing_above_the_root_is_refused ... ok
+test host_dir::tests::an_unlinked_open_file_survives_open_pressure ... ok
+test host_dir::tests::concurrent_opens_cannot_exceed_the_handle_cap ... ok
+test host_dir::tests::concurrent_opens_of_one_file_share_the_available_handle ... ok
+test host_dir::tests::creation_handles_never_evict_active_opens ... ok
+test host_dir::tests::descriptor_pressure_preserves_open_files_after_unlink ... ok
+test host_dir::tests::descriptor_pressure_preserves_replaced_open_files ... ok
+test host_dir::tests::opening_a_node_reports_why_its_file_cannot_be_held ... ok
+test host_dir::tests::target_climbing_above_the_root_is_judged_by_name ... ok
+test host_dir::tests::the_same_failure_maps_to_the_same_errno_held_or_by_path ... ok
+test host_dir::tests::setuid_setgid_and_sticky_bits_stay_off_the_host ... ok
+test host_dir::tests::times_come_from_the_host_and_one_before_1970_is_the_epoch ... ok
+test memory::metadata::tests::an_active_index_keeps_its_admission_after_cache_eviction ... ok
+test host_dir::tests::writes_and_appends_past_the_file_size_limit_are_efbig ... ok
+test pages::tests::a_table_round_trips ... ok
+test pages::tests::a_truncated_or_inconsistent_table_is_refused ... ok
+test pages::tests::page_ids_are_object_ids_and_skip_holes ... ok
+test pages::tests::references_ignore_other_objects ... ok
+test pages::tests::references_refuse_unsupported_or_truncated_page_tables ... ok
+test pages::tests::the_last_page_is_short ... ok
+test memory::metadata::tests::evicting_a_page_does_not_release_an_active_readers_charge ... ok
+test host_dir::tests::a_busy_file_does_not_hold_up_another_in_the_mount ... ok
+test host_dir::tests::a_rename_waits_while_a_symlink_is_judged_so_it_cannot_carry_the_link_out ... ok
+
+failures:
+
+---- host_dir::tests::a_file_that_can_be_written_but_not_read_still_opens_for_writing stdout ----
+
+thread 'host_dir::tests::a_file_that_can_be_written_but_not_read_still_opens_for_writing' (41329) panicked at crates/pocket-vfs/src/host_dir.rs:2049:43:
+called `Result::unwrap_err()` on an `Ok` value: [100, 97, 116, 97]
+
+
+failures:
+    host_dir::tests::a_file_that_can_be_written_but_not_read_still_opens_for_writing
+
+test result: FAILED. 34 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+error: test failed, to rerun pass `-p pocket-vfs --lib`

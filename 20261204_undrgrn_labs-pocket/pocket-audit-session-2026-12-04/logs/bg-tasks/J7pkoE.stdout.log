@@ -1,0 +1,40 @@
+     Running tests/heap_size.rs (target/release/build/pocket-sandbox/a343bd2d9c5bb56a/out/heap_size-a343bd2d9c5bb56a)
+test errors_are_charged_with_their_transactions ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.41s
+     Running tests/held_bytes.rs (target/release/build/pocket-sandbox/6b34e8c30b745a8d/out/held_bytes-6b34e8c30b745a8d)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running tests/huge_offsets.rs (target/release/build/pocket-sandbox/b9c18c0bfefba5b0/out/huge_offsets-b9c18c0bfefba5b0)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/identity.rs (target/release/build/pocket-sandbox/059f11581fc6f76f/out/identity-059f11581fc6f76f)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/kernel.rs (target/release/build/pocket-sandbox/40ba6ab201d7b513/out/kernel-40ba6ab201d7b513)
+test node_fs_errors_carry_posix_codes ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/kernel_state.rs (target/release/build/pocket-sandbox/aca6d67bbc7957ac/out/kernel_state-aca6d67bbc7957ac)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+     Running tests/limits.rs (target/release/build/pocket-sandbox/ad9564de7ed9c27c/out/limits-ad9564de7ed9c27c)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/log_contract.rs (target/release/build/pocket-sandbox/b7d0ab2c6ef956d2/out/log_contract-b7d0ab2c6ef956d2)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+     Running tests/mount_recovery.rs (target/release/build/pocket-sandbox/289bf643449ffc45/out/mount_recovery-289bf643449ffc45)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/path_limits.rs (target/release/build/pocket-sandbox/19e276239383819d/out/path_limits-19e276239383819d)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/poll.rs (target/release/build/pocket-sandbox/2204ca2d3863bb0f/out/poll-2204ca2d3863bb0f)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/presence.rs (target/release/build/pocket-sandbox/b750bbde5317bb87/out/presence-b750bbde5317bb87)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/process_driver.rs (target/release/build/pocket-sandbox/e6fd6a1330ecc141/out/process_driver-e6fd6a1330ecc141)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/read_file_limits.rs (target/release/build/pocket-sandbox/d0c699ff4665885a/out/read_file_limits-d0c699ff4665885a)
+test read_file_preserves_read_errors_before_and_at_the_limit ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/recovery_process.rs (target/release/build/pocket-sandbox/f8a8df920e1caf48/out/recovery_process-f8a8df920e1caf48)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running tests/redraft.rs (target/release/build/pocket-sandbox/36bc0fa6888a75e1/out/redraft-36bc0fa6888a75e1)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/resident.rs (target/release/build/pocket-sandbox/0ca4dd7fa4148eaa/out/resident-0ca4dd7fa4148eaa)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/resources.rs (target/release/build/pocket-sandbox/4b33c332ce1de86f/out/resources-4b33c332ce1de86f)
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p pocket-sandbox --test resources`

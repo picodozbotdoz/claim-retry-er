@@ -1,0 +1,40 @@
+test alternating_writes_to_an_immediate_mount_cannot_grow_the_effect_log_past_the_budget ... ok
+test every_kept_effect_record_is_counted ... ok
+test tool_arguments_are_not_kept ... ok
+test writes_leave_one_record_for_a_run_and_none_once_committed ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/resources.rs (target/release/build/pocket-sandbox/4de8e984ee3cea24/out/resources-4de8e984ee3cea24)
+
+running 14 tests
+test copying_a_directory_into_itself_by_relative_path_is_einval ... ok
+test a_child_cannot_be_given_more_fds_than_the_cap ... ok
+test copying_a_directory_into_itself_is_einval ... ok
+test copying_beside_or_out_of_a_directory_still_works ... ok
+test copying_into_a_symlink_that_leads_back_into_the_tree_is_einval ... ok
+test fds_are_allocated_lowest_first_after_closes ... ok
+test host_files_cannot_be_made_sparse_and_enormous ... ok
+test host_files_cannot_be_made_sparse_by_writing_far_past_the_end ... ok
+test copying_a_deep_tree_does_not_recurse ... ok
+test failed_host_truncation_releases_the_open_handle ... FAILED
+test whole_file_reads_do_not_trust_the_reported_size ... ok
+test opening_past_the_fd_cap_is_emfile ... ok
+test a_directory_of_many_entries_copies_across_pages ... ok
+test host_open_capacity_failure_does_not_truncate_existing_files ... ok
+
+failures:
+
+---- failed_host_truncation_releases_the_open_handle stdout ----
+
+thread 'failed_host_truncation_releases_the_open_handle' (29827) panicked at crates/pocket-sandbox/tests/resources.rs:21:18:
+Open { path: PathRef { at: None, path: "/host/read-only" }, flags: OpenFlags { read: false, write: true, create: false, exclusive: false, truncate: true, append: false, directory: false, no_follow: false }, mode: 420 } succeeded with Fd(3)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    failed_host_truncation_releases_the_open_handle
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p pocket-sandbox --test resources`

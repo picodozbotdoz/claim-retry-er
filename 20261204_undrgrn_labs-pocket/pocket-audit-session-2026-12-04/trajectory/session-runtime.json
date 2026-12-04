@@ -1,0 +1,13 @@
+{
+  "pid": 1337,
+  "lastHeartbeat": 1796356699061,
+  "sessionId": "2f8a7d30-9c21-4f0b-1d8a-a9ba4e69c000",
+  "cwd": "/workspace",
+  "startedAt": 1796356698952,
+  "kind": "interactive",
+  "processIdentity": {
+    "procStart": "2026-12-04T03:40:14.058Z",
+    "procStartTicks": "369993350"
+  },
+  "updatedAt": 1796356699707
+}

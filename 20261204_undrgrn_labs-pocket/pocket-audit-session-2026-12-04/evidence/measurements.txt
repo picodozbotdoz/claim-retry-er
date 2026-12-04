@@ -1,0 +1,4 @@
+instantiate n=500: min=3.002684ms median=3.068021ms p90=3.257845ms
+instantiate+start+run n=500: min=3.127079ms median=3.199555ms p90=3.395349ms
+sandbox build n=500: median=6.32µs p90=7.695µs
+live=1000: 3.307639269s to boot, rss 45180 KiB -> 1024760 KiB (979 KiB each)

@@ -1,0 +1,3 @@
+error: invalid value 'clippy' for '[TOOLCHAIN]...': invalid toolchain name: 'clippy'
+
+For more information, try '--help'.
