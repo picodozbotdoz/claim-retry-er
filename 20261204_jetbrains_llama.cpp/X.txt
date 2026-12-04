@@ -1,0 +1,11 @@
+https://x.com/Vvsotnikov/status/2128559524474650700?a=clrUQ1S2bIXlsxzExp4&s=09
+---
+  Our two-tier KV cache gives you 500K context for Inkling 2 Mini on 16 GB cards and 1M context on 24 GB!
+
+We quantize KV in VRAM to 1.5 bits while keeping a Q8 copy in RAM, and predict+prefetch higher-bit blocks of it from RAM to VRAM. It is faster and more accurate than the naive Q4 KV
+
+You get faster prefill and decode at zero performance loss
+
+This thing is so crazy, I originally didn’t believe it worked
+
+https://github.com/JetBrains-Hardware/llama.cpp
