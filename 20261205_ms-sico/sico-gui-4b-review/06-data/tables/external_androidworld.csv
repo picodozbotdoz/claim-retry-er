@@ -1,0 +1,23 @@
+model,params,success,source
+ScaleCUA-3B,3B,23.7,MAI-UI Table 6
+Ferret-UI Lite-3B,3B,28.0,MAI-UI Table 6
+UI-TARS-1.5-7B,7B,30.0,MAI-UI Table 6
+UI-TARS-7B,7B,33.0,MAI-UI Table 6
+Qwen3-VL-2B,2B,36.4,MAI-UI Table 6
+UI-TARS-SFT-72B,72B,46.6,MAI-UI Table 6
+Qwen3-VL-8B,8B,47.6,MAI-UI Table 6
+UI-Venus-7B,7B,49.1,MAI-UI Table 6
+MAI-UI-2B,2B,49.1,MAI-UI Table 6
+Qwen3-VL-32B,32B,57.3,MAI-UI Table 6
+Seed1.5-VL,-,62.1,MAI-UI Table 6
+Qwen3-VL-235B-A22B,235B,63.7,MAI-UI Table 6
+UI-TARS-1.5,-,64.2,MAI-UI Table 6
+UI-Venus-72B,72B,65.9,MAI-UI Table 6
+GUI-Owl-7B,7B,66.4,MAI-UI Table 6
+Step-GUI-8B,8B,67.7,MAI-UI Table 6
+Gemini-2.5-Pro,-,69.7,MAI-UI Table 6
+Seed1.8,-,70.7,MAI-UI Table 6
+MAI-UI-8B,8B,70.7,MAI-UI Table 6
+UI-TARS-2,230B,73.3,MAI-UI Table 6
+MAI-UI-32B,32B,73.3,MAI-UI Table 6
+MAI-UI-235B-A22B,235B,76.7,MAI-UI Table 6

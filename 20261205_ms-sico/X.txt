@@ -1,0 +1,22 @@
+https://x.com/MiaAI_lab/status/2128813270886744471?a=mP1Fu9Tozi9VboYbr5Q&s=19
+
+Wow this is cool!! 😮 
+
+Microsoft released "SICO", a new multimodal GUI agent for Android!
+
+It's a fine-tuned Qwen3.5-4B that comes in 4 sizes:
+- 0.8B: 1.7 GB
+- 2B: 4.4 GB
+- 4B and 9B: not uploaded yet
+
+How it works
+
+It doesn't run on the phone as Microsoft ships it. The model runs on your GPU, and the Sico-GUI harness drives an Android phone over a USB debug connection (ADB).
+
+It then takes a screenshot of the phone, and the model does all the taps/swipes, and the harness sends it back.
+
+This should be awesome to control your phone, and I will check it out 100%!
+
+Link below.
+
+https://huggingface.co/microsoft/Sico-GUI-4B

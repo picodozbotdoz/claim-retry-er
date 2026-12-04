@@ -1,0 +1,993 @@
+                                                                                            November 2026
+
+
+
+
+    Sico-GUI: Training GUI Agents through Data
+              and Model Co-Evolution
+        Yong Hu* , Runkai Hua* , Dapeng Hu† , Zixin Li, Stephan Ludger Kölker, Junhao Zheng,
+                     Kexin Zhang, Shuang Liang, Changlin Zhao, Guohua Tang†
+                                                        Microsoft
+                                   *                         †
+                                       Equal contribution.       Corresponding authors.
+                                huyong@microsoft.com         v-kevinhua@microsoft.com
+                               dapenghu@microsoft.com          guotan@microsoft.com
+
+
+
+
+        Abstract
+        We introduce Sico-GUI1 , a framework for training graphical user interface (GUI) agents through
+        data and model co-evolution. In each round, the current model helps shape the examples used to
+        fine-tune it and the tasks it will attempt in the next round. We record the pages and transitions
+        observed during task attempts in a graph for each application. We use the same graphs to write
+        questions about the interface and design coverage tasks for newly identified functions. We pair
+        questions the model cannot answer reliably with checked answers for fine-tuning. Execution errors
+        guide correction tasks for the next round. For action training, we can use the model’s own guided
+        responses from successful attempts when their actions are equivalent to the assistant’s reference
+        actions. We fine-tune on the accumulated examples, then use the updated model to collect data
+        in the next round. We trained Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B, and Qwen3.5-9B for
+        seven rounds. The models’ guided responses supplied most of the retained action training targets,
+        and correction tasks made up more than 90% of each model’s training tasks at the start of round
+        seven. On the 116 AndroidWorld tasks, mean success rates rose from 12.4% to 29.0% at 0.8B,
+        from 12.1% to 41.1% at 2B, from 37.4% to 54.3% at 4B, and from 45.4% to 61.5% at 9B.
+
+
+
+
+1        Introduction
+Graphical user interface (GUI) agents follow user instructions by reading application screens and
+taking actions [18, 32]. Fara-7B trains on verified trajectories from tasks that agents attempt on
+live websites [2]. FaraGen1.5, the data pipeline for Fara-1.5, uses teacher models to attempt tasks
+on both live and synthetic websites and verifies the resulting trajectories [3].
+   Data collection can also adapt to the model being trained. Qwen-UI-Agent uses diagnoses of
+model failures to guide task generation in later rounds [15]. When the current model attempts
+tasks, its trajectories record the pages it reaches and how the application responds to its actions.
+We ask how to reuse those observations across rounds, both to build training examples about the
+interface and to design tasks for the updated model.
+   We introduce Sico-GUI, a framework for data and model co-evolution (Figure 1). We build
+one State Machine Graph (SMG) [34] per application through exploration and extend it with
+observations from training attempts. We use the same graph to write questions about the interface
+and to plan tasks from the application’s functions and navigation paths. We pair questions that
+    1
+        Sico-GUI is developed within the Sico project: https://github.com/microsoft/Sico.
+the current model cannot answer reliably with checked answers to form the capability data. Newly
+identified functions in the graphs guide coverage tasks for the next round. Execution errors guide
+correction tasks.
+  For trajectory data, we retain the responses selected at assisted steps in successful attempts.
+These targets can come from the model itself when its guided action is equivalent to the rollout
+assistant’s reference action. We fine-tune the model on the accumulated capability and trajectory
+examples. In the next round, the updated model answers new questions and attempts tasks from
+the revised training set.
+  We trained Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B, and Qwen3.5-9B [19] for seven rounds
+using tasks generated from interactions with AndroidWorld applications [20]. At the start of round
+seven, correction tasks made up 94.6%, 97.0%, 94.1%, and 91.8% of the training tasks at 0.8B,
+2B, 4B, and 9B, respectively. Over the seven rounds, the models’ own guided responses supplied
+64.4%, 69.6%, 79.1%, and 82.6% of the retained trajectory targets. On the 116 benchmark tasks,
+the round-seven checkpoints gained 16.7, 29.0, 17.0, and 16.1 percentage points in mean success
+rate over their respective base models.
+
+2    Related Work
+GUI data generation. GUI-agent training commonly combines examples of interface understand-
+ing and element localization with task instructions paired with interaction trajectories [2, 3, 18, 32].
+Mind2Web and AndroidControl collect instruction–trajectory pairs through human demonstra-
+tions [6, 12]. AgentTrek automates trajectory collection by having an agent follow web tutorials
+while interacting with websites [30].
+   Interaction with existing applications also provides a basis for task generation. OS-Genesis
+generates instructions from the observed effects of GUI actions, then executes the resulting tasks
+to collect trajectories [24]. Explorer refines an initial task description as an agent interacts with a
+website [16]. GUI-Owl generates mobile tasks from paths through manually annotated, task-specific
+graphs [32]. For live websites, FaraGen1.5 uses site summaries to propose tasks [3]. OpenMobile
+organizes exploration results into a memory of screens, their connections, and application functions,
+then combines these functions to generate tasks [5]. For task execution, ActionEngine constructs
+a State Machine Graph through application exploration and uses it to synthesize executable
+programs [34]. In Sico-GUI, pages and transitions in each application graph provide material for
+capability questions, while application functions and navigation paths guide the initial tasks.
+   HATS checks generated instructions by executing them and comparing the resulting actions
+with those used to generate the instructions [22]. This feedback guides instruction revision and
+further exploration. AutoWebWorld and PhoneWorld construct web and Android environments,
+respectively, with programmatic checks for task success [14, 29].
+
+Learning from interaction. GUI models can learn to predict actions from recorded trajectories
+through supervised fine-tuning [2]. DAgger obtains expert action labels for states visited by the
+learning agent and aggregates them across training rounds [21]. HG-DAgger collects expert demon-
+strations when a human intervenes during learner execution [10]. For GUI agents, OpenMobile
+switches control to an expert model when a monitor detects that the agent has deviated from its
+goal [5]. The expert’s steps supply training targets, while the agent’s own steps remain as context.
+   In reasoning tasks, STaR generates rationales using correct-answer hints for questions the model
+initially answers incorrectly, then removes these hints from the training inputs [33]. For GUI
+agents, Skill-Guided Continuation Distillation (SGCD) first lets a model act without assistance,
+then supplies textual guidance so the model can continue from the reached state [7]. Successful
+continuations that pass quality checks provide training targets without the guidance in the inputs,
+and the process repeats with the updated model. In Sico-GUI, assisted steps in successful attempts
+
+                                                   2
+provide trajectory targets. We retain the model’s guided response when its action is equivalent to
+the rollout assistant’s reference action. When the actions differ, the assistant supplies the target.
+  Training signals can also take the form of probability distributions or rewards. On-policy
+distillation matches a reference model’s next-token distributions on responses generated by the
+model being trained [1]. DigiRL uses task-success rewards and value estimates to select actions
+for learning [4]. UI-MOPD combines probability distillation from desktop and mobile reference
+models with reinforcement learning based on action-correctness rewards [13].
+
+Self-evolving GUI agents. Reflexion stores textual reflections for later attempts without changing
+model weights [23], whereas ReST alternates output generation, reward-based filtering, and model
+training in language modeling [8]. UI-TARS, GUI-Owl, and UI-TARS-2 collect new trajectories
+with updated models for subsequent training [18, 28, 32]. GUI-Owl also uses model performance
+to select grounding examples and rebalance training tasks [32].
+  Execution feedback can also change the tasks used in later rounds. WebRL uses instructions
+for previously failed tasks to generate new tasks [17]. ACuRL uses per-task success rates to
+decide whether to generate harder variants, vary task contexts, or break difficult tasks into simpler
+ones [31]. Qwen-UI-Agent uses failure diagnosis to direct subsequent task generation and extracts
+useful steps from both successful and failed trajectories for supervised training [15]. SEAgent
+updates a software guidebook from observed interface changes and assessments of task execution,
+then uses it to generate tasks for further training [25]. UI-Mate uses capability coverage and
+rollout outcomes to guide additional data generation, including subtasks derived from failed or
+stalled attempts [26]. BlueLM-GUI converts model failures into corrective supervision and targeted
+tasks, and updates its pool of queries for reinforcement learning using the current model’s rollout
+outcomes [27]. In Sico-GUI, correction tasks address execution errors observed during training
+attempts, and coverage tasks use application functions newly identified in updated graphs.
+
+3     Method
+We train Sico-GUI models in rounds on two kinds of examples. In the capability data, each example
+pairs a screenshot and a question about UI understanding, element grounding, or transition
+prediction with a target answer. We collect trajectory data from assisted steps in successful task
+attempts. Each example pairs the task instruction, current screenshot, and interaction history
+with the full response selected for that step.
+   Before the first round, we explore each application and record its pages and transitions in a
+State Machine Graph (SMG) [34]. We use these graphs to generate the initial tasks. In each
+round, the current model attempts tasks from that round’s training set (Figure 1). We assess the
+attempts, update the graphs with observed transitions, and generate tasks for the next round
+from execution errors and newly identified application functions. We fine-tune the model on the
+accumulated examples and use the current round’s validation tasks to select a checkpoint for the
+next round.
+
+3.1   Problem Setup
+Given a task instruction q in natural language, a GUI model πθ with parameters θ interacts with
+one or more applications. We call one execution of a task an attempt and its recorded interaction
+sequence a trajectory. At step t, the model receives q, the current screenshot It , and the interaction
+history Ht . We represent Ht as chronological text summaries of previous steps. These summaries
+record the actions taken and relevant task information. The history is empty at the start of an
+attempt.
+
+
+
+
+                                                  3
+   Model evolution                                            Supervised fine-tuning
+
+
+                                                                                    Trajectory data
+                                              Model rollout                           extraction
+      Tasks                   GUI model                           Trajectories                        Training data
+                                                                                                         Accumulated
+
+
+
+
+                         Correction task generation                              SMG update
+
+
+
+         Coverage task generation                                                       Capability data generation
+                                       State Machine Graph (SMG)
+                                       Pages · elements · observed transitions
+
+   Data evolution
+
+
+Figure 1 Overview of the training framework for Sico-GUI. The current model attempts training tasks
+with assistance when needed. Assisted steps in successful attempts supply trajectory targets, and execution
+errors guide the generation of correction tasks. Observed transitions update the SMG. The model’s answers
+help select capability questions from the graph, and newly identified application functions guide coverage
+task generation. We fine-tune the model on the accumulated capability and trajectory data.
+
+
+  We denote the response selected for execution by (zt , at ), where zt contains reasoning and a
+step summary and at is one action. Without assistance,
+
+                                            (zt , at ) ∼ πθ (· | q, It , Ht ).                                         (1)
+
+Table 1 lists the actions available to the model. For actions such as clicking and dragging, the
+model outputs screen coordinates.
+  After executing at , we append the step summary in zt to Ht to form Ht+1 . We write the
+sequence of observations and selected responses in a trajectory of T steps as
+
+                                       τ = (q, I1 , z1 , a1 , . . . , IT , zT , aT ).                                  (2)
+
+3.2   Environment Modeling and Initialization
+State Machine Graph. We build one directed graph for each application and denote the initial
+graph collection by G0 . A node groups screenshots that show the same page template and purpose.
+It stores a representative screenshot, descriptions and positions of interface elements, and the
+actions available on the page. An edge records an executed action and the observed transition
+between page nodes.
+   During exploration, a multimodal model identifies pages and interface elements and matches
+each new observation to the growing graph. Figure 2 shows how the recorded pages and transitions
+are used to generate capability questions and task plans.
+
+Capability data. Table 2 lists the seven question types and their target answers. An auxiliary
+model uses the pages, elements, and observed transitions recorded in the SMG to write questions
+and prepare the reference information used to check answers. For transition prediction, it uses
+screenshots from before and after the action to describe the observed outcome. The training input
+contains only the screenshot before the action and a question specifying that action.
+  For each question, we sample several answers independently from the current model using only
+the screenshot and question. Two other auxiliary models, the capability evaluators, independently
+check each answer against the screenshot and reference information and give feedback on answers
+
+
+                                                              4
+Table 1 Action space of the GUI model.
+
+ Group                   Action                    Description
+ Touch                   click                     Tap at (x, y).
+                         double_tap                Tap twice at (x, y).
+                         long_press                Press and hold at (x, y).
+                         drag                      Drag from (x1 , y1 ) to (x2 , y2 ).
+                         scroll                    Scroll up, down, left, or right.
+ Text                    input_text                Enter text in the focused input field.
+                         keyboard_enter            Press Enter.
+ Navigation              navigate_home             Return to the Android home screen.
+                         navigate_back             Press Android Back.
+ Task control            wait                      Pause execution.
+                         answer                    Return an answer and end the attempt.
+                         status                    Declare complete or infeasible and end the
+                                                   attempt.
+
+Table 2 Capability questions and their target answers.
+
+ Capability              Question types                                    Target answer
+ UI understanding        Page identity, page description, page             Text identifying or describing
+                         structure, icon identity, and icon function       the page or an interface element
+ Element grounding       Element localization                              A point (x, y) on the requested
+                                                                           element
+ Transition prediction   Outcome of a specified action                     Description of the observed
+                                                                           action outcome
+
+
+they reject. We keep the question if either evaluator rejects any sampled answer and discard it
+otherwise.
+   For a retained localization question, we use the element coordinates recorded in the SMG as the
+target. Both evaluators check that the point identifies the requested element in the screenshot.
+   For the other retained questions, the current model generates a candidate answer using the
+screenshot, question, reference information, and feedback on its sampled answers. The two
+evaluators assess this candidate against the screenshot and reference information. If either rejects
+it, the current model uses their updated feedback to generate another candidate. If the current
+model reaches the revision limit without an accepted answer, the auxiliary model that wrote the
+question generates a fallback answer using the screenshot, question, reference information, and
+evaluator feedback.
+   All target answers, including fallback answers, must be accepted by both capability evaluators
+before they are retained. Applying this procedure to G0 with the base model πθ0 produces the
+initial capability dataset D0cap .
+
+Task synthesis. To synthesize tasks, we derive a catalog of application functions from the pages,
+actions, and navigation paths in the SMG. For each task plan, we follow fixed rules to select one
+or more functions and specify the task requirements and intended difficulty. Plans may involve a
+single application or combine functions across applications. For a cross-application task, the plan
+specifies how information obtained in one application is used in another.
+   A language model converts each plan into a candidate task instruction. After deduplication, we
+divide the initial tasks into a training task set B1tr for trajectory collection and a validation task
+set B1val for checkpoint selection.
+
+
+                                                    5
+(a) Exploration                         (b) State Machine Graph                                      (c) Data generation
+To Do example                           Pages · elements · observed transitions
+                                                                                                     Capability data
+Applications
+                                                                                                                             My Day
+                                                                             Local evidence          UI understanding
+               31                                                                                    Task editor +
+                                                                    My Day           My Day
+To Do    Calendar   Notes                                                                            date controls
+                                                                                         Today
+                                                                                         Tomorrow
+
+    To Do user                                                                           Next week                            My Day
+                                                                                                     Element grounding
+      My Day                                                                                         Locate the
+                           My Day                                             Set due date
+      Important        1                                                                             due-date control
+                                                                         3                    4
+      Planned
+                                            1                                                                                My Day
+      Assigned to me
+                                                                                                     Transition prediction
+                                                                                 Today                                          Today
+      Tasks         2
+                                         All lists                                                   Set due date
+                                                                       Task           Due-date       Due-date menu
+                                                                                                                                Tomorrow
+
+      Test2
+                                                                       editor           menu                                    Next week
+
+
+  Test                                                     2                                         Synthesized tasks
+        Test                                            My Day                                        In My Day, open a new task and set its
+                                    +
+                                                                                                      due date to today.
+  + New list
+
+
+        Tap · swipe · type                                                                            1        2         3       4          3
+        long press · back
+
+   Screenshots + actions                                                                             Observed update          Due Today
+                                                     Node: page     Edge: observed action
+
+
+
+Figure 2 Construction and use of the SMG, illustrated with Microsoft To Do. (a) Exploration records
+screenshots and actions. (b) Nodes group screenshots by page template and purpose. Edges record executed
+actions and observed transitions. In the highlighted path, selecting Today returns to the task editor. (c)
+Page and transition records support capability questions. The due-date menu in the transition prediction
+example shows the observed outcome. Application functions and navigation paths guide task synthesis.
+
+
+3.3       Model Rollout and Assessment
+Rollout. In round r ≥ 1, the current model πθr−1 attempts tasks from the training task set Brtr .
+The first round uses the base model πθ0 . Auxiliary models serve as the rollout assistant and
+trajectory evaluator.
+   The current model proposes its first action without assistance. While assistance is inactive,
+the rollout assistant reviews each proposal before execution using the task instruction, recent
+screenshots, and interaction history. It intervenes if the proposal departs from the task goal or the
+proposed action is likely to cause an error. If the assistant does not intervene and the proposed
+action can be parsed, we execute it.
+   When the rollout assistant intervenes, it provides feedback and a reference response. The current
+model uses this feedback and reference to generate a guided response. When both actions can be
+parsed, the assistant compares their types, targets, and relevant parameters. If the actions are
+equivalent, we select the model’s guided response. If they differ, we select the reference response.
+We execute the selected action and record the selected response as (zt , at ). For trajectory data,
+we also distinguish assisted from unassisted steps and identify whether the current model or the
+rollout assistant supplied the selected response.
+   Assistance can remain active for multiple consecutive steps under a predefined schedule. At
+each subsequent assisted step, the current model generates a response using a new reference from
+the assistant. We apply the same rule when both actions can be parsed. Appendix A describes
+how we handle parsing failures.
+
+Trajectory assessment. After a training attempt ends, the trajectory evaluator assesses its
+outcome using the task instruction, recorded screenshots, and executed actions. It assigns one of
+
+
+
+                                                                        6
+Table 3 Outcome categories for trajectory assessment. Tasks whose attempts fall in the last three categories
+are excluded from the next round’s training and validation sets.
+
+  Outcome                      Meaning
+  Success                      The task requirements have been met.
+  Model failure                Incorrect actions or decisions prevent completion of a feasible task.
+  Invalid task                 The instruction is defective or requires an unavailable application
+                               function.
+  Environment error            A device or application malfunction prevents task completion.
+  Uncertain                    The recorded evidence is insufficient to determine the outcome.
+
+ Trajectory training format                                   Assisted step from an attempt classified as Success
+
+
+                          Training input                                          Selected response
+
+         Task                 Current              Interaction               Reasoning and step summary
+      instruction           screenshot               history                               zt
+           q                     It                      Ht
+                                                                                        Action at
+
+                         No loss on the input                                  Loss on the target response
+
+
+
+Figure 3 Inputs and target for an assisted step in a successful training attempt. The loss is computed on
+the selected response.
+
+
+the outcome categories in Table 3 and records execution errors. The error records support the
+generation of correction tasks in Section 3.4.
+
+Trajectory data. We construct trajectory data from assisted steps in training attempts classified
+as Success by the trajectory evaluator. Each example uses (q, It , Ht ) as input and the selected
+response (zt , at ) as its target. The examples collected in round r form ∆Drtraj . Figure 3 shows the
+format of these training examples.
+
+3.4   Data and Model Co-Evolution
+Graph and capability data updates. We update Gr−1 with transitions (It , at , It+1 ) observed in
+all training trajectories to obtain Gr . The update adds newly discovered pages, elements, and
+transitions and supplements existing records. We generate capability questions from the pages,
+elements, and transitions added in this round. We select questions and verify their target answers
+as in Section 3.2, with πθr−1 as the current model. The accepted training examples form ∆Drcap .
+
+Task renewal. New tasks come from two sources. First, the trajectory evaluator proposes
+correction tasks for execution errors found in training attempts classified as Success or Model
+failure. Each correction task specifies an observable goal and any setup needed for an independent
+attempt. Second, we derive an updated function catalog from Gr and compare it with the preceding
+catalog to determine the newly identified application functions. We follow the task-synthesis
+procedure in Section 3.2 to generate coverage tasks. Each coverage task includes at least one
+newly identified application function and may combine it with existing functions.
+   We remove a task from the next round’s training and validation sets if its attempt is labeled
+Invalid task, Environment error, or Uncertain (Table 3). We deduplicate the new correction and
+coverage tasks and sample the coverage tasks for inclusion. We split the additions between training
+
+
+
+                                                     7
+and validation and merge each portion with the tasks remaining in the corresponding set. This
+                                                           tr and B val .
+gives the next round’s training and validation task sets, Br+1     r+1
+
+
+                        One round of data and model co-evolution
+               r − 1 , Gr − 1, Brtr, Brval, Drtrain
+                                                 −1
+              r , Gr, Brtr+ 1, Brval     train
+                                    + 1 , Dr
+    1:    r      ROLLOUT(r − 1 , Brtr)                                                                  Assistance when needed
+ 2: Rrtr            ASSESS(       r)
+
+    3: Gr          UPDATEGRAPH(Gr − 1,              r)
+
+    4: Dr
+         cap
+                        GENERATECAPABILITYDATA(r − 1 , Gr − 1, Gr)
+    5:   Drtraj        EXTRACTTRAJECTORYDATA( r, Rrtr)                           Assisted steps in attempts classified as Success
+    6: Ur          GENERATECORRECTIONTASKS(Rrtr)
+    7: Cr          GENERATECOVERAGETASKS(Gr − 1, Gr)
+    8: (Brtr+ 1, Brval
+                    + 1)   RENEWTASKSETS(Brtr, Brval, Rrtr, Ur, Cr)
+    9:   Drtrain       Drtrain
+                          −1    Drcap Drtraj
+ 10: r            TRAIN(r − 1, Drtrain)
+ 11:            ∈ r
+ 12:          srval()        VALIDATE(, Brval)                                                                   No assistance
+ 13:
+ 14: r            arg max  ∈ r srval()
+ 15:                r , Gr, Brtr+ 1, Brval     train
+                                          + 1 , Dr
+
+
+
+
+Model training and selection. The training dataset Drtrain combines the new capability and
+trajectory data with the data accumulated in earlier rounds:
+
+                                                         D0train = D0cap ,
+                                                                                                                               (3)
+                                                         Drtrain = Dr−1
+                                                                    train
+                                                                          ⊎ ∆Drcap ⊎ ∆Drtraj ,
+
+where ⊎ denotes dataset concatenation. We perform supervised fine-tuning on Drtrain using low-
+rank adaptation (LoRA) [9], updating only the adapter weights. The first round starts from the
+base model πθ0 , and each later round starts from the adapter selected in the previous round. The
+loss is applied only to the target response of each training example.
+   Training produces candidate checkpoints with parameters θ ∈ Θr . We evaluate every candidate
+without assistance on the same validation task set Brval . The success rate sval
+                                                                             r (θ) is the fraction of
+           val
+tasks in Br whose attempts are classified as Success under the criterion in Table 3. We select
+
+                                                                 θr = arg max sval
+                                                                               r (θ),                                          (4)
+                                                                         θ∈Θr
+
+and use πθr for rollout and capability data generation in the next round.
+  Algorithm 1 summarizes one round of data and model co-evolution. Here, Tr and Rrtr denote
+the training trajectories and their assessment results. Ur and Cr denote the new correction and
+coverage tasks. Train returns the parameter states of the candidate checkpoints. Implementation
+and training settings are given in Appendix A.
+
+4        Experiments
+4.1           Experimental Setup
+Benchmark and models. We evaluate Sico-GUI on the 116 tasks in AndroidWorld [20]. We
+synthesize training tasks from interactions collected in the benchmark applications. We fine-tune
+Qwen3.5-0.8B, Qwen3.5-2B, Qwen3.5-4B, and Qwen3.5-9B [19] separately for seven rounds. For
+
+
+                                                                             8
+each model size, we maintain a separate training dataset and one SMG per application. Appendix A
+gives the training details.
+
+Checkpoint selection. In round r, we evaluate five candidate checkpoints on the validation task
+set Brval and select the one with the highest success rate. Each subsequent round starts from the
+selected checkpoint. At each size, our main comparison is between the initial Qwen3.5 checkpoint
+(Base) and the checkpoint selected in round seven (Sico-GUI).
+
+Evaluation protocol. All models use the same prompt format and the General-E2E interface
+adapted from MobileWorld’s general_e2e agent [11] (Table 10). We allow up to 50 actions per
+attempt and wait 5 s after each action before capturing the next screenshot. If an environment
+error interrupts an attempt, we retry it once. A second environment error counts as a failure.
+On AndroidWorld, task success rate is the percentage of tasks that pass the benchmark’s success
+checks.
+
+4.2     Main Results
+Final model performance. Mean task success rates rise by 16–17 percentage points at 0.8B, 4B,
+and 9B and by 29.0 points at 2B (Table 4).
+
+Table 4 Task success rates on AndroidWorld, averaged over three runs per checkpoint.
+
+Model                                         Base (%)                                  Sico-GUI (%)
+Qwen3.5-0.8B                                          12.4                                       29.0
+Qwen3.5-2B                                            12.1                                       41.1
+Qwen3.5-4B                                            37.4                                       54.3
+Qwen3.5-9B                                            45.4                                       61.5
+
+
+Performance across rounds. In the single runs shown in Figure 4, each selected checkpoint scores
+above the corresponding Base mean. The highest observed score is 33.6% in round five at 0.8B,
+44.0% in round six at 2B, 55.2% in round six at 4B, and 60.3% in round seven at 9B.
+
+4.3     Training Data and Rollouts
+Training tasks and graph growth. Each model starts with 990 training tasks. The initial capability
+datasets contain 10,276, 8,057, 7,012, and 8,926 examples at 0.8B, 2B, 4B, and 9B, respectively.
+At the start of round seven, the training sets contain 6,266, 7,190, 4,984, and 4,298 tasks (Table 5).
+Correction tasks generated from earlier execution errors account for 94.6%, 97.0%, 94.1%, and
+91.8% of these sets.
+  The application graphs start with 4,801 recorded transitions per model. By the end of round
+seven, they contain 24,458, 27,816, 25,805, and 22,881 transitions at 0.8B, 2B, 4B, and 9B. Among
+new transitions first recorded in attempts with an outcome label, 32.5%, 27.0%, 31.6%, and 29.0%
+came from attempts not labeled Success.
+
+Sources of trajectory targets. Across seven rounds, assisted steps in successful training attempts
+yield 130,718, 140,413, 90,830, and 74,228 trajectory examples at 0.8B, 2B, 4B, and 9B. The
+current model supplies 64.4%, 69.6%, 79.1%, and 82.6% of these targets, respectively. The rollout
+assistant supplies the remaining targets.
+
+Rollout assistance and success. From round one to round seven, the proportion of training steps
+that receive assistance falls from 90.4% to 60.4% at 0.8B, from 89.5% to 52.6% at 2B, from 79.6%
+to 46.5% at 4B, and from 73.7% to 39.2% at 9B (Table 6). On the training tasks for those rounds,
+
+                                                  9
+                                         (a) Qwen3.5-0.8B                                                                (b) Qwen3.5-2B
+                      50                                                                              50
+                                                                                                                                               44.0
+                                                                                                                                        41.4
+                      40                                                                              40                        37.9                  43.1
+                                                                                                                         36.2
+   Success rate (%)
+
+
+
+
+                                                                                   Success rate (%)
+                                                         33.6          32.8
+
+                      30                  26.7                                                        30          27.6
+                                                                30.2                                       24.1
+
+                      20   17.2                                                                       20
+                                                 21.6
+                                  18.1                           Base 12.4                                                                      Base 12.1
+                      10                                                                              10
+                            1      2       3       4      5      6      7                                   1      2      3       4      5      6      7
+                                                 Round                                                                          Round
+
+
+
+                                         (c) Qwen3.5-4B                                                                  (d) Qwen3.5-9B
+                      70                                                                              80
+
+
+
+                      60                                                                              70
+                                                                55.2
+   Success rate (%)
+
+
+
+
+                                                                                   Success rate (%)
+
+
+
+
+                                          52.6
+                                                                                                                                                      60.3
+                      50   47.4                                                                       60                        56.9           57.8
+                                                 51.7                  52.6                                              55.2
+                                                         50.0
+                                                                                                                  51.7
+                                  46.6                                                                                                  56.0
+                      40                                         Base 37.4                            50   45.7                                 Base 45.4
+
+
+                      30                                                                              40
+                            1      2       3       4      5      6      7                                   1      2      3       4      5      6      7
+                                                 Round                                                                          Round
+
+Figure 4 AndroidWorld success rate by training round. Each point shows the result of one evaluation
+run of the selected checkpoint. The dashed line in each panel shows the mean over three runs of the
+corresponding Base model.
+
+
+
+
+                                                                              10
+Table 5 Training tasks, trajectory examples, and SMG counts by round. Training tasks are counted at the
+start of each round. New correction tasks are counted after deduplication and are split between training
+and validation for the next round. Trajectory examples are new in each round. The current model’s share
+is measured over all retained targets in that round. Graph counts are cumulative through the end of the
+round. The last column omits transitions first recorded in attempts without an outcome label.
+
+                       New                                          Targets from   New transitions
+           Training correction Trajectory                          current model from attempts not
+Model Round tasks     tasks    examples Pages Elements Transitions      (%)      labeled Success (%)
+0.8B   Initial      —         —          —    1,238         8,139    4,801         —                  —
+          1        990       509      6,024   1,526        10,696    6,361       69.2               60.8
+          2      1,445       830      5,525   1,655        11,409    7,290       69.5               41.2
+          3      1,973     2,177     10,565   1,759        11,807    9,430       55.3               45.5
+          4      3,779     1,600     20,337   1,823        12,035   11,079       61.4               26.6
+          5      3,919     2,258     19,619   1,928        12,366   15,831       64.8               28.4
+          6      4,552     2,902     28,072   2,014        12,628   19,494       64.8               27.1
+          7      6,266        —      40,576   2,120        13,033   24,458       66.3               26.2
+2B     Initial      —         —          —    1,238         8,139    4,801         —                  —
+          1        990       930      5,360   1,372         8,909    6,199       71.1               59.2
+          2      1,401     1,195      7,238   1,475         9,398    7,734       80.4               57.1
+          3      2,032     1,368      8,304   1,573         9,838    9,211       69.6               29.4
+          4      2,874     1,816     16,728   1,754        10,390   12,856       67.6               25.3
+          5      4,012     2,520     26,050   1,890        10,781   17,107       69.1               21.9
+          6      5,468     3,250     32,835   2,029        11,126   21,957       68.9               23.0
+          7      7,190        —      43,898   2,154        11,546   27,816       69.2               20.3
+4B     Initial      —         —          —    1,238         8,139    4,801         —                  —
+          1        990       717      3,879   1,401         9,035    6,500       82.8               63.2
+          2      1,246       802      4,007   1,517         9,514    8,373       85.7               54.0
+          3      1,699     1,071      6,475   1,630         9,992   10,389       76.7               33.0
+          4      2,361     1,081     10,963   1,741        10,419   12,869       76.9               26.9
+          5      2,944     1,866     15,836   1,858        10,914   16,227       78.4               26.7
+          6      4,101     1,749     23,201   1,959        11,372   21,037       78.3               25.4
+          7      4,984        —      26,469   2,062        11,797   25,805       80.2               23.1
+9B     Initial      —         —          —    1,238         8,139    4,801         —                  —
+          1        990       610      4,521   1,387         9,294    6,215       86.2               45.9
+          2      1,245     1,258      4,943   1,541        10,080    8,118       82.0               43.0
+          3      2,226       936      9,055   1,610        10,333   10,674       84.0               22.4
+          4      2,384       928      9,767   1,655        10,467   12,463       82.9               27.6
+          5      2,695     1,268     12,044   1,742        10,865   15,481       83.1               26.6
+          6      3,489     1,459     14,475   1,824        11,092   18,775       82.0               24.8
+          7      4,298        —      19,423   1,905        11,280   22,881       81.4               26.1
+
+
+
+
+                                                      11
+the share of successful attempts rises from 60.8% to 82.5% at 0.8B, from 41.3% to 85.6% at 2B,
+from 61.7% to 84.6% at 4B, and from 66.5% to 88.6% at 9B.
+
+Table 6 Assistance and task completion during training (%). Assisted is the percentage of executed steps
+that receive assistance. An assistance episode can span several steps. Success is the percentage of training
+attempts the trajectory evaluator labels successful.
+
+              Qwen3.5-0.8B               Qwen3.5-2B                  Qwen3.5-4B                Qwen3.5-9B
+Round      Assisted     Success      Assisted      Success      Assisted       Success      Assisted    Success
+  1            90.4        60.8          89.5          41.3          79.6         61.7          73.7        66.5
+  2            71.4        66.0          79.3          69.1          64.7         66.5          52.0        78.6
+  3            71.1        74.0          63.1          85.1          52.0         83.3          45.6        86.8
+  4            62.2        81.1          58.0          82.0          49.0         83.0          42.2        85.5
+  5            61.3        82.9          56.9          88.0          48.3         87.1          40.1        89.8
+  6            61.3        79.8          53.3          87.1          48.0         87.0          38.4        85.8
+  7            60.4        82.5          52.6          85.6          46.5         84.6          39.2        88.6
+
+
+
+4.4   Task Difficulty and Execution Errors
+Performance by task difficulty. Sico-GUI improves over Base in each difficulty group at all
+four sizes (Table 7). The percentage-point gain is larger on Easy tasks than on the combined
+Medium–Hard group at 0.8B, 2B, and 9B, and larger on Medium–Hard tasks at 4B.
+
+Table 7 AndroidWorld success rates (%) by difficulty (three-run means). Task counts in parentheses.
+
+                         Qwen3.5-0.8B             Qwen3.5-2B                Qwen3.5-4B          Qwen3.5-9B
+Task group             Base       Sico-GUI      Base    Sico-GUI      Base      Sico-GUI      Base     Sico-GUI
+Easy (61)               20.2          43.2      20.8          58.5     54.6          67.8     60.1          77.0
+Medium–Hard (55)         3.6          13.3       2.4          21.8     18.2          39.4     29.1          44.2
+
+
+
+Stopping behavior and error types. After training, the false completion rate falls at all four sizes
+(Table 8). The fraction of attempts that reach the 50-action limit falls at 0.8B, 4B, and 9B and is
+unchanged at 2B. The largest drop in false completion is at 2B, from 80.1% to 41.6%, and the
+largest drop in step-limit exhaustion is at 9B.
+   For each benchmark attempt classified as Model failure, the trajectory evaluator labels the first
+error from which the model does not recover. After training, failures due to invalid output format
+fall to zero at all four sizes. The number of failures attributed to planning and transition rises at
+0.8B and falls at 2B, 4B, and 9B. Planning and transition is the most common error category for
+all trained checkpoints.
+
+Example trajectories. Figure 5 compares how Base and Sico-GUI handle the same four An-
+droidWorld task instances. In the 0.8B recording example (a), Base taps Pause and declares
+completion without saving the recording under the requested name. Sico-GUI taps Stop, renames
+the recording, and saves it. In (b), Base first taps the Messages icon and later reaches the action
+limit. Sico-GUI swipes down to open Quick Settings and completes the task.
+   In the camera task (c), the 9B Base model cycles through camera modes while recording until it
+reaches the action limit. Sico-GUI taps Stop to finish the video. In the task-list example (d), Base
+declares completion from the unsorted list and fails the task. Sico-GUI sorts the list by priority
+and names the correct task.
+
+
+
+                                                       12
+Table 8 Stopping behavior and error types on AndroidWorld. Values are means over three runs per
+checkpoint. Among attempts ending in answer or status=complete, false completion is the percentage
+that fail the benchmark’s success checks. Step-limit exhaustion is the percentage of all attempts that reach
+the action limit. Each model failure is counted once, under its first unrecovered error.
+
+                               Qwen3.5-0.8B         Qwen3.5-2B           Qwen3.5-4B         Qwen3.5-9B
+Metric or error type         Base    Sico-GUI     Base    Sico-GUI    Base    Sico-GUI    Base    Sico-GUI
+Stopping behavior (%)
+  False completion            74.1        55.4     80.1        41.6    42.5        32.6    30.5        26.4
+  Step-limit exhaustion       52.0        40.5     35.6        35.6    36.2        22.1    38.8        17.2
+Model failures by error type (mean count)
+ Invalid output format        22.7         0.0     23.0         0.0    13.7         0.0     0.3         0.0
+ Element grounding             6.3         5.7      4.7         3.3     4.0         2.3     4.3         2.3
+ UI understanding             35.3        29.0     24.3        18.0    18.3        11.7    16.3        11.0
+ Planning and transition      33.3        45.7     48.3        44.3    34.7        34.0    41.7        29.7
+  Total model failures        97.7        80.3   100.3         65.7    70.7        48.0    62.7        43.0
+
+
+
+
+                                                    13
+          (a) Save a named recording (0.8B)                       (b) Turn on Wi-Fi and open an app (0.8B)
+
+
+
+
+     Base, step 6: Pause       Sico-GUI, step 6: Stop         Base, step 1: taps Messages   Sico-GUI, step 1: swipes
+                                                                                                     down
+     fails in 12 actions        succeeds in 11 actions            fails at 50 actions        succeeds in 7 actions
+              Error type: element grounding                             Error type: planning and transition
+
+               (c) Record a video (9B)                                (d) Identify high-priority tasks (9B)
+
+
+
+
+  Base, step 6: opens mode     Sico-GUI, step 6: Stop            Base, step 3: claims       Sico-GUI, step 13: names
+            list                                                     completion                     the task
+     fails at 50 actions        succeeds in 7 actions              fails in 3 actions         succeeds in 13 actions
+        Stopping behavior: step-limit exhaustion                         Stopping behavior: false completion
+
+Figure 5 Base (left) and Sico-GUI (right) on four AndroidWorld task instances. Each screenshot shows one
+step. The outcome below it is for the full attempt. In (d), TERMINATE (success) is the agent’s completion
+claim. Red marks indicate taps or drags, and blue boxes show the enlarged areas.
+
+
+
+
+                                                         14
+5   Conclusion
+We presented Sico-GUI, a framework in which training attempts supply examples for fine-tuning
+and inform the tasks given to the updated model. Application graphs preserve observations across
+rounds for both capability questions and task design. Across training, the models’ own guided
+responses supplied most of the retained trajectory targets. At the start of round seven, correction
+tasks derived from earlier execution errors made up more than 90% of each model’s training tasks.
+After training, the mean AndroidWorld task success rate rose from 12.4% to 29.0% at 0.8B, from
+12.1% to 41.1% at 2B, from 37.4% to 54.3% at 4B, and from 45.4% to 61.5% at 9B.
+
+
+
+
+                                                15
+Impact Statement
+This work develops a framework for training GUI agents from interactions with applications. It
+may reduce the manual effort required to construct training data and support the automation
+of routine tasks in applications. GUI agents can also perform actions without authorization or
+expose private information. Deployments should require user authorization, protect private data,
+and give users control over actions that affect their data or accounts.
+
+References
+ [1] Rishabh Agarwal, Nino Vieillard, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos, Matthieu
+     Geist, and Olivier Bachem. On-policy distillation of language models: Learning from self-
+     generated mistakes. In ICLR, 2024.
+
+ [2] Ahmed Awadallah, Yash Lara, Raghav Magazine, Hussein Mozannar, Akshay Nambi, Yash
+     Pandya, Aravind Rajeswaran, Corby Rosset, Alexey Taymanov, Vibhav Vineet, Spencer
+     Whitehead, and Andrew Zhao. Fara-7B: An efficient agentic model for computer use. arXiv
+     preprint arXiv:2511.19663, 2025.
+
+ [3] Ahmed Awadallah, Sahil Gupta, Yash Lara, Yadong Lu, Hussein Mozannar, Akshay Nambi,
+     Zach Nussbaum, Yash Pandya, Aravind Rajeswaran, Corby Rosset, Alexey Taymanov, Luiz
+     do Valle, Vibhav Vineet, Spencer Whitehead, and Andrew Zhao. Fara-1.5: Scalable learning
+     environments for computer use agents. arXiv preprint arXiv:2606.20785, 2026.
+
+ [4] Hao Bai, Yifei Zhou, Mert Cemri, Jiayi Pan, Alane Suhr, Sergey Levine, and Aviral Kumar.
+     DigiRL: Training in-the-wild device-control agents with autonomous reinforcement learning.
+     In NeurIPS, 2024.
+
+ [5] Kanzhi Cheng, Zehao Li, Zheng Ma, Nuo Chen, Jialin Cao, Qiushi Sun, Zichen Ding, Fangzhi
+     Xu, Hang Yan, Jiajun Chen, et al. OpenMobile: Building open mobile agents with task and
+     trajectory synthesis. In COLM, 2026.
+
+ [6] Xiang Deng, Yu Gu, Boyuan Zheng, Shijie Chen, Samuel Stevens, Boshi Wang, Huan Sun,
+     and Yu Su. Mind2Web: Towards a generalist agent for the web. In NeurIPS Datasets and
+     Benchmarks Track, 2023.
+
+ [7] Zhimin Fan, Hongwei Yu, Yeqing Shen, Haolong Yan, Guozhen Peng, Tianhao Peng, Yudong
+     Zhang, Xiaowen Zhang, Kaijun Tan, Zheng Ge, et al. Skill-guided continuation distillation
+     for GUI agents. In Findings of EMNLP, 2026.
+
+ [8] Caglar Gulcehre, Tom Le Paine, Srivatsan Srinivasan, Ksenia Konyushkova, Lotte Weerts,
+     Abhishek Sharma, Aditya Siddhant, Alex Ahern, Miaosen Wang, Chenjie Gu, et al. Reinforced
+     self-training (ReST) for language modeling. arXiv preprint arXiv:2308.08998, 2023.
+
+ [9] Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang,
+     Lu Wang, and Weizhu Chen. LoRA: Low-rank adaptation of large language models. In ICLR,
+     2022.
+
+[10] Michael Kelly, Chelsea Sidrane, Katherine Driggs-Campbell, and Mykel J. Kochenderfer.
+     HG-DAgger: Interactive imitation learning with human experts. In ICRA, 2019.
+
+[11] Quyu Kong, Xu Zhang, Zhenyu Yang, Nolan Gao, Chen Liu, Panrong Tong, Chenglin Cai,
+     Hanzhang Zhou, Jianan Zhang, Liangyu Chen, Zhidan Liu, Steven Hoi, and Yue Wang.
+     MobileWorld: Benchmarking autonomous mobile agents in agent-user interactive and MCP-
+     augmented environments. In ACL, 2026.
+
+                                              16
+[12] Wei Li, William Bishop, Alice Li, Chris Rawles, Folawiyo Campbell-Ajala, Divya Tyama-
+     gundlu, and Oriana Riva. On the effects of data scale on UI control agents. In NeurIPS
+     Datasets and Benchmarks Track, 2024.
+
+[13] Niu Lian, Tongbo Chen, Zhehao Yu, Chengzhen Duan, Fazhan Liu, Hui Liu, Pei Fu, Jian
+     Luan, Heng Qu, Shu-Tao Xia, and Jinpeng Wang. UI-MOPD: Multi-platform on-policy
+     distillation for unified GUI agents. arXiv preprint arXiv:2607.04425, 2026.
+
+[14] Yuxuan Liu, Xin Lai, Junyi Li, Pengyuan Lyu, Chenxin Li, Yiduo Guo, Zhengyao Fang, Yang
+     Ding, Yi Zhang, Weinong Wang, et al. PhoneWorld: From real-app trajectories to dynamic
+     and verifiable environments for phone-use agents. arXiv preprint arXiv:2605.29486, 2026.
+
+[15] MAI-UI Team. Qwen-UI-Agent technical report: Toward next-generation real-world centric
+     foundation GUI agents. arXiv preprint arXiv:2607.28227, 2026.
+
+[16] Vardaan Pahuja, Yadong Lu, Corby Rosset, Boyu Gou, Arindam Mitra, Spencer Whitehead,
+     Yu Su, and Ahmed Awadallah. Explorer: Scaling exploration-driven web trajectory synthesis
+     for multimodal web agents. In Findings of ACL, 2025.
+
+[17] Zehan Qi, Xiao Liu, Iat Long Iong, Hanyu Lai, Xueqiao Sun, Jiadai Sun, Xinyue Yang,
+     Yu Yang, Shuntian Yao, Wei Xu, Jie Tang, and Yuxiao Dong. WebRL: Training LLM web
+     agents via self-evolving online curriculum reinforcement learning. In ICLR, 2025.
+
+[18] Yujia Qin, Yining Ye, Junjie Fang, Haoming Wang, Shihao Liang, Shizuo Tian, Junda Zhang,
+     Jiahao Li, Yunxin Li, Shijue Huang, et al. UI-TARS: Pioneering automated GUI interaction
+     with native agents. arXiv preprint arXiv:2501.12326, 2025.
+
+[19] Qwen Team. Qwen3.5: Towards native multimodal agents, February 2026. URL https:
+     //qwen.ai/blog?id=qwen3.5.
+
+[20] Christopher Rawles, Sarah Clinckemaillie, Yifan Chang, Jonathan Waltz, Gabrielle Lau, Mary-
+     beth Fair, Alice Li, William Bishop, Wei Li, Folawiyo Campbell-Ajala, et al. AndroidWorld:
+     A dynamic benchmarking environment for autonomous agents. In ICLR, 2025.
+
+[21] Stéphane Ross, Geoffrey J. Gordon, and J. Andrew Bagnell. A reduction of imitation learning
+     and structured prediction to no-regret online learning. In AISTATS, 2011.
+
+[22] Rui Shao, Ruize Gao, Bin Xie, Yixing Li, Kaiwen Zhou, Shuai Wang, Weili Guan, and
+     Gongwei Chen. HATS: Hardness-aware trajectory synthesis for GUI agents. In CVPR, 2026.
+
+[23] Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao.
+     Reflexion: Language agents with verbal reinforcement learning. In NeurIPS, 2023.
+
+[24] Qiushi Sun, Kanzhi Cheng, Zichen Ding, Chuanyang Jin, Yian Wang, Fangzhi Xu, Zhenyu
+     Wu, Chengyou Jia, Liheng Chen, Zhoumianze Liu, et al. OS-Genesis: Automating GUI agent
+     trajectory construction via reverse task synthesis. In ACL, 2025.
+
+[25] Zeyi Sun, Ziyu Liu, Yuhang Zang, Yuhang Cao, Xiaoyi Dong, Tong Wu, Dahua Lin, and
+     Jiaqi Wang. SEAgent: Self-evolving computer use agent with autonomous learning from
+     experience. In ICML, 2026.
+
+[26] Tencent HY Frontier Team. UI-Mate: Advancing open-weight foundation GUI agents with
+     in-context demonstrations. arXiv preprint arXiv:2608.15930, 2026.
+
+[27] vivo AI Lab. BlueLM-GUI technical report: A real-device-centric flywheel for self-improving
+     mobile GUI agents. arXiv preprint arXiv:2609.12394, 2026.
+
+                                              17
+[28] Haoming Wang, Haoyang Zou, Huatong Song, Jiazhan Feng, Junjie Fang, Junting Lu, Longx-
+     iang Liu, Qinyu Luo, Shihao Liang, Shijue Huang, et al. UI-TARS-2 technical report: Ad-
+     vancing GUI agent with multi-turn reinforcement learning. arXiv preprint arXiv:2509.02544,
+     2025.
+
+[29] Yifan Wu, Yiran Peng, Yiyu Chen, Jianhao Ruan, Zijie Zhuang, Cheng Yang, Jiayi Zhang,
+     Man Chen, Yenchi Tseng, Zhaoyang Yu, et al. AutoWebWorld: Synthesizing infinite verifiable
+     web environments via finite state machines. In ICML, 2026.
+
+[30] Yiheng Xu, Dunjie Lu, Zhennan Shen, Junli Wang, Zekun Wang, Yuchen Mao, Caiming
+     Xiong, and Tao Yu. AgentTrek: Agent trajectory synthesis via guiding replay with web
+     tutorials. In ICLR, 2025.
+
+[31] Tianci Xue, Zeyi Liao, Tianneng Shi, Zilu Wang, Kai Zhang, Dawn Song, Yu Su, and Huan
+     Sun. Autonomous continual learning for environment adaptation of computer-use agents. In
+     NeurIPS, 2026.
+
+[32] Jiabo Ye, Xi Zhang, Haiyang Xu, Haowei Liu, Junyang Wang, Zhaoqing Zhu, Ziwei Zheng,
+     Feiyu Gao, Junjie Cao, Zhengxi Lu, Jitong Liao, Qi Zheng, Fei Huang, Jingren Zhou, and
+     Ming Yan. Mobile-Agent-v3: Fundamental agents for GUI automation. arXiv preprint
+     arXiv:2508.15144, 2025.
+
+[33] Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah D. Goodman. STaR: Bootstrapping reasoning
+     with reasoning. In NeurIPS, 2022.
+
+[34] Hongbin Zhong, Fazle Faisal, Luis França, Tanakorn Leesatapornwongsa, Adriana Szekeres,
+     Kexin Rong, and Suman Nath. ActionEngine: From reactive to programmatic web agents
+     via state machine memory. arXiv preprint arXiv:2602.20502, 2026.
+
+
+
+
+                                              18
+A    Implementation Details
+Initialization and fine-tuning. The first round of trajectory collection uses the base model πθ0 .
+In that round, we fine-tune on the initial capability dataset D0cap and the new examples in ∆D1cap
+and ∆D1traj , following Equation 3. Subsequent rounds start from the LoRA adapter selected in
+the preceding round. The base model remains fixed.
+
+Assistance schedule. Each training attempt permits at most two assistance episodes. During
+unassisted execution, the current model proposes an action at each step. The rollout assistant
+inspects the two most recent screenshots to decide whether to trigger assistance. This review is
+suspended during an active episode. During an assistance episode, the current model uses the
+rollout assistant’s reference response to generate its own guided response. When both actions can
+be parsed, we compare them to select the response for execution (Section 3.3).
+  The first episode ends after two assisted steps, excluding the recovery steps described below, or
+when the attempt ends, whichever comes first. If the attempt continues after the first episode,
+execution returns to unassisted mode and this review resumes. A second episode, if triggered,
+remains active for the rest of the attempt.
+
+Parsing failures during assisted collection. If the current model’s proposed or guided action
+cannot be parsed, the rollout assistant supplies a recovery response for the current step. This
+recovery leaves the assistance mode and episode count unchanged and does not advance the step
+counter used to schedule assistance. If the reference action cannot be parsed but the current
+model’s guided action can be parsed, we execute the guided action without the action comparison.
+This step follows the ordinary assistance schedule. For trajectory data, we label recovery steps
+supplied by the rollout assistant as assisted. They yield training examples only if the attempt is
+classified as Success (Section 3.3).
+
+Training settings and interaction interface. Table 9 summarizes the training settings for the
+0.8B, 2B, 4B, and 9B Sico-GUI models. The candidate set Θr consists of the parameter states
+saved during training, including the final training state. Train returns these states for validation
+and checkpoint selection as described in Algorithm 1.
+
+Table 9 Training settings for the 0.8B, 2B, 4B, and 9B Sico-GUI models.
+
+     Setting                              Value
+     Fine-tuning method                   LoRA on all linear layers of the language model
+     LoRA rank / α / dropout              16 / 32 / 0.1
+     Frozen parameters                    All original model weights, including those of the vision
+                                          encoder and the vision–language projector
+     Learning rate schedule               Cosine decay with warmup ratio 0.05
+     Learning rate                        3 × 10−5 for all models
+     Epochs per round                     3
+     Global batch size                    32 examples (8 GPUs, 1 example per GPU per
+                                          microbatch, 4 gradient accumulation steps)
+     Precision                            bfloat16
+     Maximum sequence length              32,768 tokens. Longer examples are removed.
+     Loss                                 Target response only
+     Loss weights                         Reasoning text between <think> and </think> has
+                                          weight 0.2. The tags, summary, and action call have
+                                          weight 1.0. All target tokens in responses without
+                                          reasoning have weight 1.0.
+     Checkpoints evaluated per round      5, including the last one saved
+
+
+                                                  19
+  Table 10 summarizes the General-E2E interaction interface, adapted from the MobileWorld
+agent implementation [11].
+
+Table 10 General-E2E interaction interface used for AndroidWorld evaluation.
+
+      Setting                           Value
+      History representation            Chronological text summaries of previous actions and
+                                        relevant task information
+      Image context                     Current screenshot
+      Response format                   Reasoning, step summary, and one JSON action call
+      Action coordinates                Top-left origin with coordinates normalized to [0, 1000]
+
+
+Coordinate conventions. Element positions are recorded relative to their source screenshots.
+Localization targets express points on a [0, 1000] scale along each image axis, with the origin
+at the top-left corner. For a source point (xs , ys ) in an image of width Ws and height Hs , the
+normalized coordinates are
+                                          xs                                ys
+                                   (︃           )︃                 (︃         )︃
+                       xn = round 1000       ,            yn = round 1000      .
+                                          Ws                                Hs
+
+
+
+
+                                                     20
+

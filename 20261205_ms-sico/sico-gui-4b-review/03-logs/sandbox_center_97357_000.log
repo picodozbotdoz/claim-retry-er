@@ -1,0 +1,45 @@
+[2026/12/4 23:50:54.236][140265606226288][sandbox-center][I] backup fsync 策略 = sync (Linux:脏路径队列+后台 fdatasync 批刷;积压未满 256 条时按 500ms 合并,达到后提前唤醒;补刷线程懒加载×4;目录在该目录条目全刷成功后补刷;进程崩溃安全,与 strict 不是同一档)
+[2026/12/4 23:50:54.236][140265606226288][sandbox-center][I] sandbox-center 日志目录: /root/.codebuddy/logs/sandbox/20261204
+[2026/12/4 23:50:54.236][140265606226288][sandbox-center][I] sandbox-center 启动: app_home=/root/.codebuddy, ipc_address=/tmp/workbuddy-sandbox-center-25168036b1b83f7a-1336.sock, epoch_mode=explicit, detect_max=1048576
+[2026/12/4 23:50:54.236][140265606226288][sandbox-center][I] sandbox-center 追踪控制已初始化: all_enabled=false, output_dir=/root/.codebuddy/logs/sandbox/trace
+[2026/12/4 23:50:54.366][140265606226288][sandbox-center][I] sandbox-center 加载完成: entries=0, rules=348, session_authorizations=0, builtin_rules_version=3251646888
+[2026/12/4 23:50:54.402][140265606226288][sandbox-center][I] detect: betterleaks 版本输出「dev」非语义版本(如 dev),视为可用
+[2026/12/4 23:50:54.445][140265606226288][sandbox-center][I] detect: 通路 B 启用 betterleaks serve 常驻模式: binary=/root/.nvm/versions/node/v22.13.1/lib/node_modules/@tencent-ai/codebuddy-code/node_modules/@tencent-ai/sandbox-cli-linux-x64/bin/betterleaks, config=/root/.codebuddy/security/6420177d-2ab4-47e5-9601-c95655db2cf9/cipher/detect-rules.toml, 并发=4, 超时=30000ms
+[2026/12/4 23:50:54.445][140265591393080][sandbox-center][I] gc-pacer: [skip] Unix 平台不降线程优先级(避免影响同进程 IPC 线程)
+[2026/12/4 23:50:54.445][140265591393080][sandbox-center][I] gc-engine: 事件驱动 worker 启动, sessions_root=/root/.codebuddy/workspace/sessions
+[2026/12/4 23:50:54.445][140265606226288][sandbox-center][I] gc-runtime: GC 组件启动完成 (watcher=true, engine=true, cleaner=true, sessions_root=/root/.codebuddy/workspace/sessions)
+[2026/12/4 23:50:54.446][140265587174200][sandbox-center][I] gc-pacer: [skip] Unix 平台不降线程优先级(避免影响同进程 IPC 线程)
+[2026/12/4 23:50:54.446][140265587174200][sandbox-center][I] gc-tombstone-cleaner: worker 启动, sessions_root=/root/.codebuddy/workspace/sessions
+[2026/12/4 23:50:54.446][140265587174200][sandbox-center][I] gc-pacer: 节流配置已加载 (batch=256, pause_ms=50, copy_mb=4 占位未生效, source=default)
+[2026/12/4 23:50:54.446][140265591393080][sandbox-center][W] gc-engine: gc_index 不可用，回退全盘扫描重建 (error=gc-index: database not found (/root/.codebuddy/workspace/sessions/gc_index.sqlite))
+[2026/12/4 23:50:54.446][140265591393080][sandbox-center][I] gc-engine: 启动账本扫描开始（回退路径，边扫边建索引） (sessions=0, sessions_root=/root/.codebuddy/workspace/sessions, index_ready=true)
+[2026/12/4 23:50:54.446][140265591393080][sandbox-center][I] gc-engine: 启动账本扫描完成 (live_sessions=0, commits=0, tombstones=0, total_bytes=0, repairs=0, conflicts=0, elapsed_ms=0, pace_yielded_ms=0)
+[2026/12/4 23:50:54.516][140265606226288][sandbox-core][I] MultiplexState::new: 监听 socket=/tmp/workbuddy-sandbox-center-25168036b1b83f7a-1336.sock, shutdown_pipe=(16, 17)
+[2026/12/4 23:50:54.516][140265606226288][sandbox-center][I] CenterServer: 已启动, IPC 地址=/tmp/workbuddy-sandbox-center-25168036b1b83f7a-1336.sock
+[2026/12/4 23:50:54.516][140265606226288][sandbox-center][I] sandbox-center IPC server 就绪: /tmp/workbuddy-sandbox-center-25168036b1b83f7a-1336.sock
+[2026/12/4 23:50:54.516][140265572408120][sandbox-center][I] center io_loop: 启动
+[2026/12/4 23:50:54.516][140265606226288][sandbox-center][I] data: 每日过期清理线程已启动(首扫延迟 10s,周期 86400s)
+[2026/12/4 23:50:54.516][140265606226288][sandbox-center][I] [parent-monitor] 启动: 初始 parent_pid=1336, 自身 pid=97357
+[2026/12/4 23:50:54.516][140265606226288][sandbox-center][I] [parent-monitor] 已设置 PR_SET_PDEATHSIG(SIGTERM)
+[2026/12/4 23:50:54.516][140265606226288][sandbox-center][I] stdin 不是 pipe (可能是 /dev/null 或 TTY), 跳过生命线线程
+[2026/12/4 23:50:54.545][140265585064760][sandbox-center][I] detect: betterleaks serve 探针预热完成(首次检测免冷启动)
+[2026/12/4 23:51:02.142][140265572408120][sandbox-core][I] MultiplexState: 新客户端连接 client_id=1
+[2026/12/4 23:51:02.142][140265572408120][sandbox-center][I] center io_loop: 新 client 连接 client_id=1
+[2026/12/4 23:51:02.143][140265572408120][sandbox-center][I] dispatch: client_id=1 升级为 Anchor (pid=1336)
+[2026/12/4 23:51:02.143][140265572408120][sandbox-center][I] rules: view 重建 (session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 revision=42 累计=1 文件规则=42 网络规则=0 命令规则=0 mach规则=0 禁运程序=0 白进程=8)
+[2026/12/4 23:51:02.143][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=huggingface.co port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:02.145][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=huggingface.co port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:07.877][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=raw.githubusercontent.com port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:07.877][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=github.com port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:07.934][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=raw.githubusercontent.com port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:07.968][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=github.com port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:12.208][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=github.com port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:12.209][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=github.com port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:15.513][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=huggingface.co port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:15.545][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=huggingface.co port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:21.225][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=huggingface.co port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:51:21.226][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=huggingface.co port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:52:02.700][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=arxiv.org port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:52:02.735][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=arxiv.org port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:52:17.761][140265572408120][sandbox-center][I] rules: decide_network 结果 session=2f8a7d30-9c21-4f0b-1d8b-4ccfa2eae000 host=arxiv.org port=None scheme=Some("https") action=allow revision=42 reason=Some(RuleMissing) matched=None category=None hint=None
+[2026/12/4 23:52:54.557][140265570298680][sandbox-center][I] metrics: window=60s msgs=3(qps=0.1) reqBytes[avg/p95]=262/512 respBytes[avg/p95]=303/512 decide[f/fb/n/c]=0/0/3/0 netP99=100us cmdP99=0us fileP99=0us ioBusy=0.0% outDrops[c/s]=0/0 workerSpawnFail=0 panic=0 diskWriteFail=0 approval[req/timeout]=0/0 connects[+/-]=0/0
