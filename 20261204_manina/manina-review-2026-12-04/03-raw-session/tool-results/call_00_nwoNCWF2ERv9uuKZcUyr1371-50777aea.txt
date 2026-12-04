@@ -1,0 +1,3 @@
+records 230 reasoning 51 stubbed 13
+Counter({'function_call': 75, 'function_call_result': 74, 'reasoning': 51, 'file-history-snapshot': 21, 'message': 6, 'session-meta': 3})
+first ts 1796352899903 last ts 1796367349862

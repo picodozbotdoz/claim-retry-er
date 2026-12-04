@@ -1,0 +1,46 @@
+# Official Hugging Face Hub .eval_results specification for ScreenSpot-v2
+- dataset:
+    id: OS-Copilot/ScreenSpot-v2
+    task_id: mobile
+  value: 96.81
+  date: "2026-11-29"
+  source:
+    url: https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+    name: Manina-4B-HD-1.0 Reproducible Evaluation
+  notes: "Single-pass greedy, max_visual_tokens=1280, zero zoom-in, decode=support_kl (485/501)"
+- dataset:
+    id: OS-Copilot/ScreenSpot-v2
+    task_id: mobile_icon
+  value: 93.36
+  date: "2026-11-29"
+  source:
+    url: https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+    name: Manina-4B-HD-1.0 Reproducible Evaluation
+  notes: "Single-pass greedy, max_visual_tokens=1280, zero zoom-in, decode=support_kl (197/211)"
+- dataset:
+    id: OS-Copilot/ScreenSpot-v2
+    task_id: mobile_text
+  value: 99.31
+  date: "2026-11-29"
+  source:
+    url: https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+    name: Manina-4B-HD-1.0 Reproducible Evaluation
+  notes: "Single-pass greedy, max_visual_tokens=1280, zero zoom-in, decode=support_kl (288/290)"
+- dataset:
+    id: OS-Copilot/ScreenSpot-v2
+    task_id: overall
+  value: 94.34
+  date: "2026-11-29"
+  source:
+    url: https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+    name: Manina-4B-HD-1.0 Reproducible Evaluation
+  notes: "Single-pass greedy, max_visual_tokens=1280, zero zoom-in, decode=support_kl_iou (1200/1272)"
+- dataset:
+    id: OS-Copilot/ScreenSpot-v2
+    task_id: overall_support_kl
+  value: 94.18
+  date: "2026-11-29"
+  source:
+    url: https://huggingface.co/manina-ai/Manina-4B-HD-1.0
+    name: Manina-4B-HD-1.0 Reproducible Evaluation
+  notes: "Single-pass greedy, max_visual_tokens=1280, zero zoom-in, decode=support_kl (1198/1272)"

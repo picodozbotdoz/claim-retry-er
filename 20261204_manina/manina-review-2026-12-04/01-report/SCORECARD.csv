@@ -1,0 +1,19 @@
+﻿id,area,claim_or_question,test,result,verdict,severity,evidence
+P1,reproducibility,"7 published accuracies (mobile 96.81, icon 93.36, text 99.31, desktop 94.91, web 90.62, all 94.18/94.34)","recompute from screenspot_v2_predictions.jsonl",all 7 exact at 0.00 pp delta,pass,,05-reproduction/verify_screenspot.py
+P2,metric integrity,"metric is 'standard point-in-box click accuracy'","recompute hit from point_px vs gt_box_px, ignore authors' hit field","0 / 1272 disagreements, no pixel padding",pass,,05-reproduction/verify_click_logic.py
+P3,completeness,"all 1272 ScreenSpot-v2 items evaluated","count rows and platform split","334 desktop / 501 mobile / 437 web = official split",pass,,05-reproduction/verify_screenspot.py
+P4,single-pass claim,"single forward pass, zero zoom-in retries","compare latency on hits vs misses","654 ms hits vs 652 ms misses (no retry behaviour)",pass,,05-reproduction/verify_click_logic.py
+P5,code authenticity,"model is a real spatial readout head","read manina_hd.py and locator.safetensors","real head, 48.7 MB fp32 = 12.2M params, no telemetry",pass,,04-evidence/manina_hd.py
+F1,statistics,"outperforms UI-Venus-1.5-8B (96.6%)","Wilson CI on 485/501 vs 484/501","+0.21 pp = 1 item; CIs [94.9,98.0] vs [94.6,97.9] overlap",fail,High,05-reproduction/verify_screenspot.py
+F2,statistics,"cuts mobile icon error rate by 36.4%","Wilson CI on 197/211 vs 189/211","8 items gained; CIs [89.2,96.0] vs [84.7,93.0] overlap",fail,High,05-reproduction/verify_screenspot.py
+F3,reproducibility,"comparison against base model Qwen3.5-4B","look for base-model per-item predictions in repo","only one prediction file exists; McNemar not runnable",fail,High,03-raw-session/ + 04-evidence/README.model-card.md
+F4,ablation,"gain comes from architecture, not decoding","look for argmax decode baseline","DECODE_MODES implements 'stock':'argmax' but it is never reported",fail,High,04-evidence/manina_hd.py
+F5,methodology,"decode constants (topk=16, iou_weight=0.25)","search paper for validation split / selection procedure","no validation split described; two decode variants reported, higher one published",unresolved,Medium,04-evidence/screenspot_v2.yaml
+F6,deployment,"presence head predicts whether target exists","AUC of present_prob vs hit; distribution","AUC 0.579; median 0.9999; 89.5% > 0.99; no absent-target test",fail,High,05-reproduction/verify_calibration.py
+F7,deployment,"bounding box output is usable","IoU of predicted box vs ground truth","mean IoU 0.479; 53.1% above 0.5; 17.0% above 0.75",weak,Medium,05-reproduction/verify_click_logic.py
+F8,downstream,"matches Claude Opus 4.6 on iOSWorld","inspect per-category breakdown of Table 2","tie driven by Memory bucket; Single-App 55.6 vs 70.4/77.8",fail,High,04-evidence/README.model-card.md + arXiv 2612.00985v1
+F9,governance,"zero end-user screenshots in training data","search for training-data section","no training section; contradicted by unreleased Retina test set claim",fail,High,04-evidence/README.model-card.md
+F10,honesty,"~300 ms warm latency","compare with latency_ms in released predictions","median 654 ms in the artifact that produced the scores",fail,Medium,05-reproduction/verify_click_logic.py
+F11,framing,"only two 72B models score higher","search for the referenced leaderboard","no canonical ScreenSpot-v2 leaderboard exists; unfalsifiable",weak,Low,04-evidence/README.model-card.md
+F12,licensing,"'open research weights'","locate operative clauses in LICENSE","non-commercial only; outputs restricted; quantised redistribution forbidden",fail,High,05-reproduction/check_license.py
+N1,note,"dataset completeness","count unique (image,instruction) pairs","1 duplicate pair (web_182/web_186), both correct, 0.01 pp effect",note,Low,05-reproduction/verify_screenspot.py

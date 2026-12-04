@@ -1,0 +1,175 @@
+################ verify_screenspot ################
+==============================================================================
+A. DATASET INTEGRITY
+==============================================================================
+rows                : 1272   (ScreenSpot-v2 official size = 1272)
+platform split      : {'mobile': 501, 'desktop': 334, 'web': 437}
+ui_type split       : {'icon': 554, 'text': 718}
+decode variants     : {'support_kl': 1272}
+unique (file,instr) : 1271
+split matches spec  : True   (expected {'desktop': 334, 'mobile': 501, 'web': 437})
+
+==============================================================================
+B. CLAIMED ACCURACIES vs RECOMPUTED
+==============================================================================
+claim                     recomputed   claimed   delta   95% Wilson CI      verdict
+mobile total             485/501     96.81%    96.81%  -0.00   [94.9, 98.0]     EXACT
+                      claim located at: card bullet 1 / yaml task_id=mobile
+mobile icon              197/211     93.36%    93.36%  +0.00   [89.2, 96.0]     EXACT
+                      claim located at: card bullet 1 / yaml mobile_icon
+mobile text              288/290     99.31%    99.31%  +0.00   [97.5, 99.8]     EXACT
+                      claim located at: yaml mobile_text
+desktop                  317/334     94.91%    94.91%  +0.00   [92.0, 96.8]     EXACT
+                      claim located at: card table 1
+web                      396/437     90.62%    90.62%  -0.00   [87.5, 93.0]     EXACT
+                      claim located at: card table 1
+all (support_kl)        1198/1272    94.18%    94.18%  +0.00   [92.8, 95.3]     EXACT
+                      claim located at: card abstract
+all (support_kl_iou)    1200/1272    94.34%    94.34%  -0.00   [92.9, 95.5]     EXACT
+                      claim located at: card abstract / yaml overall
+
+==============================================================================
+C. HEADLINE COMPARISONS — is the margin larger than sampling noise?
+==============================================================================
+this model, mobile      : 485/501 = 96.81%   CI [94.9, 98.0]
+UI-Venus-1.5-8B (96.6% cited): 484/501 = 96.61%   CI [94.6, 97.9]   CIs overlap: True
+UI-Venus-1.5-2B (95.4% cited): 478/501 = 95.41%   CI [93.2, 96.9]   CIs overlap: True
+GUI-Owl-1.5-4B (94.3% cited): 472/501 = 94.21%   CI [91.8, 95.9]   CIs overlap: True
+margin vs UI-Venus-8B   : +0.21 pp = 1 item(s) out of 501
+
+mobile icon, this model : 197/211 = 93.36%   CI [89.2, 96.0]
+mobile icon, base (cited): 189/211 = 89.57%   CI [84.7, 93.0]   CIs overlap: True
+items gained            : 8 of 211  -> quoted '36.4% error reduction'
+paired test (McNemar)   : NOT RUNNABLE — base-model per-item predictions were not released.
+
+==============================================================================
+RESULT: all claims reproduce exactly
+==============================================================================
+
+################ verify_click_logic ################
+==============================================================================
+A. IS THE RELEASED `hit` FLAG HONEST? (independent recompute)
+==============================================================================
+rows compared              : 1272
+disagreements              : 0
+method                     : predicted click point (point_px) inside ground-truth box (gt_box_px)
+tolerance                  : none (strict inequality, no pixel padding)
+
+verdict: hit flag is fully reproducible from geometry
+
+==============================================================================
+B. BOUNDING-BOX QUALITY (not reported in the model card)
+==============================================================================
+mean IoU                   : 0.479
+median IoU                 : 0.526
+share of boxes with IoU>0.5: 53.1%
+share of boxes with IoU>0.75: 17.0%
+reading                    : point-in-box is a forgiving metric; the boxes themselves
+                             are only about half-overlapping with the true element extent.
+
+==============================================================================
+C. SINGLE-PASS CLAIM — does the model retry on failure?
+==============================================================================
+mean latency, hits         : 654 ms  (n=1198)
+mean latency, misses       : 652 ms  (n=74)
+median latency, all        : 654 ms
+p95 / max                  : 669 ms / 1623 ms
+reading                    : near-identical hit/miss latency is consistent with a true
+                             single forward pass (no zoom-in retry on hard cases).
+note                       : the released runs took ~0.65s per item,
+                             i.e. the '~300 ms' headline is not what produced these numbers.
+
+==============================================================================
+RESULT: PASS
+==============================================================================
+
+################ verify_calibration ################
+==============================================================================
+A. DISCRIMINATION (can the score tell right from wrong?)
+==============================================================================
+overall accuracy           : 94.18%
+AUC confidence             : 0.755
+AUC iou_prob               : 0.757
+AUC present_prob           : 0.579
+reading                    : 0.5 = no information, 1.0 = perfect ranking.
+
+==============================================================================
+B. PRESENCE HEAD — was it ever trained on an absent target?
+==============================================================================
+median present_prob        : 0.9999
+share of rows > 0.99       : 89.5%
+min present_prob           : 0.0003
+reading                    : the head outputs ~1.0 almost everywhere, including on the
+                             rows it got wrong. ScreenSpot-v2 contains no absent-target
+                             cases, so 'target not on screen' was never evaluated.
+
+==============================================================================
+C. RELIABILITY — is `confidence` usable as a gate?
+==============================================================================
+decile    mean conf  actual acc
+1             0.203       79.5%
+2             0.400       93.7%
+3             0.510       89.0%
+4             0.605       92.1%
+5             0.692       95.3%
+6             0.761       98.4%
+7             0.816       96.9%
+8             0.868       99.2%
+9             0.917       99.2%
+10            0.963       98.4%
+
+mean confidence 0.674 vs actual accuracy 0.942 -> systematically under-confident, with a high floor
+reading                    : even the lowest-confidence decile is right ~80% of the time,
+                             so a 'low confidence -> hand back to human' rule barely fires.
+
+==============================================================================
+D. WHERE THE ERRORS ARE
+==============================================================================
+desktop  icon     16 miss /  140  =  11.4% error
+desktop  text      1 miss /  194  =   0.5% error
+mobile   icon     14 miss /  211  =   6.6% error
+mobile   text      2 miss /  290  =   0.7% error
+web      icon     31 miss /  203  =  15.3% error
+web      text     10 miss /  234  =   4.3% error
+
+reading                    : errors concentrate on icons, not text; web icons worst.
+
+################ check_license ################
+==============================================================================
+LICENCE CLAUSE CHECK — 04-evidence/LICENSE.Manina-Research-1.0.txt
+==============================================================================
+file length: 159 lines
+
+[FOUND] L1    licence identity
+        | MANINA RESEARCH LICENSE AGREEMENT
+[FOUND] L4    rights holder  -> Holomix Inc. (d/b/a Manina AI). All rights reserved.
+        | Copyright (c) 2026 Holomix Inc. (d/b/a Manina AI). All rights reserved.
+[FOUND] L63   grant limited to non-commercial research
+        | solely for Non-Commercial Research Use
+[FOUND] L51   outputs are inside the licence
+        | "Outputs" means any predictions, coordinates
+[FOUND] L37   derivatives include quantised variants
+        | quantized variant
+[FOUND] L70   commercial use requires a paid licence
+        | Commercial use requires a separate written
+[FOUND] L74   no use of outputs to train competing models
+        | No Commercial Training, Distillation, or Competing Products
+[FOUND] L104  relicensing under a permissive licence forbidden
+        | may not relicense the Model Materials
+[FOUND] L133  termination is automatic on breach
+        | terminate automatically
+[FOUND] L138  governing law  -> Delaware
+        | laws of the State of Delaware
+[FOUND] L141  apache-2.0 base-model carve-out
+        | THIRD-PARTY BASE MODEL NOTICE
+
+==============================================================================
+WHAT THIS MEANS FOR REUSE
+==============================================================================
+  personal study / academic paper / red-teaming : permitted (S2)
+  product, internal tooling, hosted API         : NOT permitted without a paid licence (S3.1)
+  quantise and redistribute under MIT/Apache    : NOT permitted (S4(c) + 'quantized variant')
+  use its coordinates to train your own model   : restricted (S3.2)
+
+clauses not found: 0
+
