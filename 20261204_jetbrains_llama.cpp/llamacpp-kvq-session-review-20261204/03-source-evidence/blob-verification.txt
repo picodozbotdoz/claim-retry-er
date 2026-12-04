@@ -1,0 +1,24 @@
+# Blob verification
+
+Pinned commit: `77ca8d537bdba8ef3216596e7c84bdebed858b76` (branch `inkling2-mini-500k`, JetBrains-Hardware/llama.cpp)
+Method: `git ls-tree <commit> -- <path>` on a blob-filtered fetch of the commit from GitHub, compared against `git hash-object` of the copy this analysis was actually performed on. The REST contents API returns the same `sha` values (spot-checked during the session) but is rate limited to 60 requests/hour.
+
+| path | local git blob | blob at pinned commit | match |
+|---|---|---|---|
+| `README.md` | `9a69d828ea5d01f7d9777cde486b988918ecd479` | `9a69d828ea5d01f7d9777cde486b988918ecd479` | YES |
+| `docs/development/kvq-algorithm.md` | `b8b40c0334c3a4d2790aced552754811f77abb82` | `b8b40c0334c3a4d2790aced552754811f77abb82` | YES |
+| `common/arg.cpp` | `5a189a99d3567f54c8427593681f476c20e17397` | `5a189a99d3567f54c8427593681f476c20e17397` | YES |
+| `src/llama-context.cpp` | `922271806a3f9cc8d5cb387f94d1ba1de1075922` | `922271806a3f9cc8d5cb387f94d1ba1de1075922` | YES |
+| `src/llama-memory-hybrid-kvq.cpp` | `ad2451dba6676a63bc8a1521561e2b309b95b688` | `ad2451dba6676a63bc8a1521561e2b309b95b688` | YES |
+| `tools/server/server-context.cpp` | `45e1f27021a7f5188da2c585369a541beba2134d` | `45e1f27021a7f5188da2c585369a541beba2134d` | YES |
+| `src/llama-kvq-store.h` | `cf32f6165f23e6e80c36b145fa7c7467662ce9ae` | `cf32f6165f23e6e80c36b145fa7c7467662ce9ae` | YES |
+
+All matched: **yes**
+
+Reproduce:
+
+```sh
+git init -q /tmp/v && cd /tmp/v && git remote add origin https://github.com/JetBrains-Hardware/llama.cpp.git
+git fetch --depth 1 --filter=blob:none origin 77ca8d537bdba8ef3216596e7c84bdebed858b76
+git ls-tree 77ca8d537bdba8ef3216596e7c84bdebed858b76 -- README.md src/llama-memory-hybrid-kvq.cpp
+```

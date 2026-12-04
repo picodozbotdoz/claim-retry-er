@@ -1,0 +1,10 @@
+# src/llama-memory-hybrid-kvq.cpp  L457-462
+# context shift is reported as unsupported for the whole memory module
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/src/llama-memory-hybrid-kvq.cpp#L457-L462
+
+  457 | }
+  458 | 
+  459 | bool llama_memory_hybrid_kvq::get_can_shift() const {
+  460 |     return false;
+  461 | }
+  462 | 

@@ -1,0 +1,17 @@
+# docs/development/kvq-algorithm.md  L36-48
+# two-tier layout, 4096 LRU slots, 4 pinned sinks
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/docs/development/kvq-algorithm.md#L36-L48
+
+   36 |   • VRAM:     packed K2V1 codes       • VRAM: rotating tail buffers (N_TBUF)
+   37 |               + per-chunk tables      • Evaluated at exact Q8_0 precision
+   38 |               + 4,096-slot Q8_0 LRU
+   39 |               + 4 pinned attention sinks
+   40 | ```
+   41 | 
+   42 | - **Chunk granularity (`n_chunk_rows = 8192`):** The coarse region is divided into fixed 8,192-row chunks managed by a shared page pool (`llama_kvq_pool`, `src/llama-kvq-pool.{h,cpp}`). Each logical chunk maps through a per-sequence page table `pt[chunk] -> physical_page`, enabling zero-copy prefix sharing (`seq_cp`) and on-demand host RAM allocation/reclamation.
+   43 | - **Resident exact `Q8_0` slots (`rkv`, `ridx`):** Per `(layer, kv_head)`, VRAM holds `cap_tot = n_sink + resident_cap + 1` exact `Q8_0` rows:
+   44 |   - `[0, n_sink)`: First `n_sink = 4` tokens ("attention sinks") permanently pinned in VRAM and masked out of prefetch scoring.
+   45 |   - `[n_sink, n_sink + resident_cap)`: `resident_cap = 4096` LRU-evictable exact `Q8_0` slots.
+   46 |   - `cap_tot - 1`: One trash slot absorbing unused scatter writes in branchless `set_rows` updates.
+   47 | - **Shared ~0.6 GiB device workspace (`llama_kvq_store`):** Prefill scratch, GPU chunk fitting (`llama_kvq_fitter::shared_min`), and decode resident/staging buffers never execute simultaneously; they alias the same device memory pool. With `--kvq-prefill-free-codes`, the packed device code buffers (`kc`, `vc`) are also temporarily released during large prefills to give compute graphs maximum headroom, then re-uploaded from their pinned host mirror in `~10 ms` before decode starts.
+   48 | 

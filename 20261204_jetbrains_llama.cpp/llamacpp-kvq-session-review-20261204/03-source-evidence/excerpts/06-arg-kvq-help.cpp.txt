@@ -1,0 +1,15 @@
+# common/arg.cpp  L2453-2463
+# the --kvq help text states the forced constraints
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/common/arg.cpp#L2453-L2463
+
+ 2453 |     ).set_env("LLAMA_ARG_CACHE_TYPE_V"));
+ 2454 |     add_opt(common_arg(
+ 2455 |         {"--kvq"},
+ 2456 |         "two-tier KV cache (qwen35, inkling2): small batches attend through packed K/V codes and a resident set of q8_0 rows\n"
+ 2457 |         "from pinned host memory, the K and V tables are fitted per 8k chunk in the background; forces 1 slot, q8_0 K/V,\n"
+ 2458 |         "flash attention, no context shift, no cache reuse; slot save / restore and the RAM prompt cache work (default: disabled)",
+ 2459 |         [](common_params & params) {
+ 2460 |             params.kvq.enabled = true;
+ 2461 |         }
+ 2462 |     ).set_env("LLAMA_ARG_KVQ").set_examples({LLAMA_EXAMPLE_SERVER}));
+ 2463 |     add_opt(common_arg(

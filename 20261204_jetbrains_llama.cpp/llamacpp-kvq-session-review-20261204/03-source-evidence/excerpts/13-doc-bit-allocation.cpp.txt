@@ -1,0 +1,12 @@
+# docs/development/kvq-algorithm.md  L71-78
+# reverse water-filling, 2 bits/dim K and 1 bit/dim V
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/docs/development/kvq-algorithm.md#L71-L78
+
+   71 |    $$F = L U, \qquad F^{-1} = U^\top L^{-1}$$
+   72 |    map centered rows $y = (x - \mu) F$ into uncorrelated components that are **isotropic in metric $M$**, so Euclidean quantization error in $y$-space equals $M$-weighted error in $x$-space.
+   73 | 2. **Reverse Water-Filling (`llama_kvq_alloc_bits`):** Allocate an integer bitwidth $b_c \in [0, 8]$ to each transformed coordinate $c \in \{0, \dots, D-1\}$ proportional to $\log_2(\sigma_c^2)$ subject to $\sum_c b_c = \mathrm{round}(\bar{b} \cdot D)$, with default averages **$\bar{b}_K = 2$ bits/dim** and **$\bar{b}_V = 1$ bit/dim** (**K2V1**). Low-variance coordinates automatically receive `0` bits (represented by their chunk mean $\mu$), while high-energy attention directions receive `3–5` bits.
+   74 | 3. **Uniform Mid-Rise Quantizer (`llama_kvq_fit_bits`):** Each active component $c$ ($b_c > 0$) is quantized with a Gaussian-optimal uniform mid-rise step `step[c]` scaled by $\sigma_c$, and bit-packed into dense 32-bit word arrays `kc` (`[nwk, C, G, n_pages]`) and `vc` (`[nwv (+1), C, G, n_pages]`).
+   75 | 4. **Per-Token V-Gain Split & RMSNorm-V Optimization (`GGML_KVQ_NO_VGAIN`):**
+   76 |    - For general models, $V$ rows are separated into a scalar per-token norm ("gain") stored in an extra word per row plus a normalized shape vector quantized at 1 bit/dim.
+   77 |    - For models with RMSNorm-normalized Values (such as Inkling-2-Mini), `GGML_KVQ_NO_VGAIN` drops the per-row V-gain word entirely, removing an extra 4 bytes/row of VRAM and memory traffic with zero quality loss.
+   78 | 

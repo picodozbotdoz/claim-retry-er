@@ -1,0 +1,21 @@
+# src/llama-context.cpp  L1008-1024
+# packed multi-sequence graph must be reserved up front; error mentions --parallel
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/src/llama-context.cpp#L1008-L1024
+
+ 1008 |     }
+ 1009 | 
+ 1010 |     // several sequences: the packed decode graph (every stream of a packed ubatch at its largest coarse region, max_batch tokens
+ 1011 |     // per stream) is reserved at load, so the compute buffers do not grow when decoding starts to pack
+ 1012 |     if (kvq && !cparams.training && kvq->n_packed_streams() > 1 && !model.no_alloc()) {
+ 1013 |         const uint32_t n_pk   = kvq->n_packed_streams();
+ 1014 |         const uint32_t n_pk_l = (uint32_t) std::max(1, kvq->get_params().max_batch);
+ 1015 |         std::vector<size_t> before(backend_ptrs.size(), 0);
+ 1016 |         for (size_t i = 0; i < backend_ptrs.size(); ++i) {
+ 1017 |             before[i] = ggml_backend_sched_get_buffer_size(sched.get(), backend_ptrs[i]);
+ 1018 |         }
+ 1019 |         llama_memory_context_ptr mctx_pk = kvq->init_full_packed();
+ 1020 |         if (!mctx_pk || !graph_reserve(n_pk*n_pk_l, n_pk, n_pk*n_pk_l, mctx_pk.get(), false)) {
+ 1021 |             throw std::runtime_error(format("failed to reserve the compute buffers of the packed decode graph (%u sequences x %u tokens, "
+ 1022 |                     "--kvq with --parallel %u): lower --parallel or the context size", n_pk, n_pk_l, n_seqs));
+ 1023 |         }
+ 1024 |         size_t grow = 0;

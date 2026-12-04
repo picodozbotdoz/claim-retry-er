@@ -1,0 +1,105 @@
+[
+ {
+  "url": "https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/",
+  "retrieved_at": "2026-12-04T08:34:00+08:00",
+  "http_status": 200,
+  "bytes": 149668,
+  "sha256": "03552ec9d5e55cd4b9f7fabb82085a37473c24aad53a3ff0bb706e599a07e000",
+  "file": "02-research/blog-post.html",
+  "note": "raw HTML captured during session"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/JetBrains-Hardware/llama.cpp/77ca8d537bdba8ef3216596e7c84bdebed858b76/README.md",
+  "retrieved_at": "2026-12-04T08:34:00+08:00",
+  "http_status": 200,
+  "bytes": 6390,
+  "sha256": "4128065589fecf37e73dec1b5efa5a66b383616ba8cb7b2754e3e5d67ae5272f",
+  "file": "02-research/README.fork.md",
+  "note": "at commit 77ca8d537bdb"
+ },
+ {
+  "url": "https://raw.githubusercontent.com/JetBrains-Hardware/llama.cpp/77ca8d537bdba8ef3216596e7c84bdebed858b76/docs/development/kvq-algorithm.md",
+  "retrieved_at": "2026-12-04T08:34:00+08:00",
+  "http_status": 200,
+  "bytes": 21200,
+  "sha256": "459dd428f3dcd3708ef575993d3ac1ee8a808b534030fa024c2e34ead37b96f2",
+  "file": "02-research/kvq-algorithm.md",
+  "note": "at commit 77ca8d537bdb"
+ },
+ {
+  "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/main/config.json",
+  "retrieved_at": "2026-12-04T15:14:33.728596+08:00",
+  "http_status": 200,
+  "bytes": 2722,
+  "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2",
+  "file": "02-research/model-config.inkling-2-mini.json",
+  "note": "resolved from main; see hf-models.json for the revision"
+ },
+ {
+  "url": "https://api.github.com/repos/JetBrains-Hardware/llama.cpp",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.766378+08:00"
+ },
+ {
+  "url": "https://api.github.com/orgs/JetBrains-Hardware",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.801690+08:00"
+ },
+ {
+  "url": "https://api.github.com/orgs/JetBrains-Hardware/repos?per_page=100",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.836745+08:00"
+ },
+ {
+  "url": "https://api.github.com/repos/JetBrains-Hardware/llama.cpp/branches",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.870406+08:00"
+ },
+ {
+  "url": "https://api.github.com/repos/JetBrains-Hardware/llama.cpp/branches/inkling2-mini-500k",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.904755+08:00"
+ },
+ {
+  "url": "https://api.github.com/repos/JetBrains-Hardware/llama.cpp/commits?sha=inkling2-mini-500k&per_page=10",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.939933+08:00"
+ },
+ {
+  "url": "https://api.github.com/repos/JetBrains-Hardware/llama.cpp/issues?state=all&per_page=30",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:33.979498+08:00"
+ },
+ {
+  "url": "https://api.github.com/repos/JetBrains-Hardware/llama.cpp/compare/ggml-org:master...inkling2-mini-500k",
+  "error": "HTTP Error 403: rate limit exceeded",
+  "retrieved_at": "2026-12-04T15:14:34.014203+08:00"
+ },
+ {
+  "url": "https://huggingface.co/api/models/thinkingmachines/Inkling-2-Mini",
+  "retrieved_at": "2026-12-04T15:14:34.278563+08:00",
+  "http_status": 200,
+  "bytes": 10269,
+  "sha256": "51518f28a212d8ec966e1b16c216eda04172472ae4b44d3fc7ab2f7789ccf23c",
+  "file": "02-research/api/hf-model-base.json",
+  "note": ""
+ },
+ {
+  "url": "https://huggingface.co/api/models/unsloth/Inkling-2-Mini-GGUF",
+  "retrieved_at": "2026-12-04T15:14:34.549238+08:00",
+  "http_status": 200,
+  "bytes": 11370,
+  "sha256": "4b8585ddb24d52b18c37af6fc0cf399bb589771c8e26b76d126d29f7e377b804",
+  "file": "02-research/api/hf-model-gguf.json",
+  "note": ""
+ },
+ {
+  "url": "https://huggingface.co/api/models/Ninnix96/Inkling-2-Mini-DSpark-GGUF",
+  "retrieved_at": "2026-12-04T15:14:34.817416+08:00",
+  "http_status": 200,
+  "bytes": 8227,
+  "sha256": "61a0c17164cc4ef49d944ef52ddd1b0a651824d67fcef7a1e2851e93e3560b74",
+  "file": "02-research/api/hf-model-drafter.json",
+  "note": ""
+ }
+]

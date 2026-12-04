@@ -1,0 +1,231 @@
+{
+ "session_id": "2f8a7d30-9c21-4f0b-1d8a-7af7ee693000",
+ "exported": "2026-12-04T15:14:33.416170+08:00",
+ "records_total": 54,
+ "reasoning_records_omitted": 13,
+ "turns": 3,
+ "items": [
+  {
+   "turn": 1,
+   "kind": "user",
+   "timestamp": "2026-12-04 08:34:02 +08:00",
+   "chars": 492
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "WebFetch",
+   "timestamp": "2026-12-04 08:34:05 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:05 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "WebFetch",
+   "chars": 7461
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 4345
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:23 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "WebFetch",
+   "timestamp": "2026-12-04 08:34:23 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 1416
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "WebFetch",
+   "chars": 1198
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:38 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:38 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 2767
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 935
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:44 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:44 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 9053
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 12635
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:49 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:34:49 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 9053
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 10663
+  },
+  {
+   "turn": 1,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 08:35:00 +08:00"
+  },
+  {
+   "turn": 1,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 4662
+  },
+  {
+   "turn": 1,
+   "kind": "assistant_reply",
+   "timestamp": "2026-12-04 08:35:16 +08:00",
+   "chars": 5377
+  },
+  {
+   "turn": 2,
+   "kind": "user",
+   "timestamp": "2026-12-04 09:16:02 +08:00",
+   "chars": 224
+  },
+  {
+   "turn": 2,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 09:16:14 +08:00"
+  },
+  {
+   "turn": 2,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 4672
+  },
+  {
+   "turn": 2,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 09:16:19 +08:00"
+  },
+  {
+   "turn": 2,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 6467
+  },
+  {
+   "turn": 2,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 09:16:23 +08:00"
+  },
+  {
+   "turn": 2,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 3029
+  },
+  {
+   "turn": 2,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 09:16:28 +08:00"
+  },
+  {
+   "turn": 2,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 7434
+  },
+  {
+   "turn": 2,
+   "kind": "tool_call",
+   "name": "Bash",
+   "timestamp": "2026-12-04 09:16:45 +08:00"
+  },
+  {
+   "turn": 2,
+   "kind": "tool_result",
+   "name": "Bash",
+   "chars": 2505
+  },
+  {
+   "turn": 2,
+   "kind": "assistant_reply",
+   "timestamp": "2026-12-04 09:17:01 +08:00",
+   "chars": 5965
+  },
+  {
+   "turn": 3,
+   "kind": "user",
+   "timestamp": "2026-12-04 15:07:58 +08:00",
+   "chars": 317
+  }
+ ]
+}

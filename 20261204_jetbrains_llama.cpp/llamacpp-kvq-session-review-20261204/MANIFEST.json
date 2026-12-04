@@ -1,0 +1,203 @@
+{
+ "bundle": "llamacpp-kvq-session-review-20261204",
+ "created": "2026-12-04T15:14:33.416170+08:00",
+ "session_id": "2f8a7d30-9c21-4f0b-1d8a-7af7ee693000",
+ "pinned": {
+  "repo": "https://github.com/JetBrains-Hardware/llama.cpp",
+  "branch": "inkling2-mini-500k",
+  "commit": "77ca8d537bdba8ef3216596e7c84bdebed858b76"
+ },
+ "file_count": 38,
+ "files": [
+  {
+   "path": "README.md",
+   "bytes": 6143,
+   "sha256": "9f7b55a2537bc259ddb26fed826e5edc1271af603974b7a9568be8bf011f61be"
+  },
+  {
+   "path": "01-conversation/session-record.jsonl",
+   "bytes": 211563,
+   "sha256": "e07a4deae12f4e133b2e26282aeb0767359bbaabd0af7624e8b9ea4d0a819255"
+  },
+  {
+   "path": "01-conversation/transcript.md",
+   "bytes": 105767,
+   "sha256": "b7f0f6ea12bdbb7d6a7f05e0fea4c15ab8b12cd53a0a05235e9a8189bedb1f66"
+  },
+  {
+   "path": "01-conversation/turn-index.json",
+   "bytes": 3887,
+   "sha256": "f4456dde7d8ce335792e677affc377fdf5ce2185e5ef5fa92030dc279b7d2fef"
+  },
+  {
+   "path": "02-research/README.fork.md",
+   "bytes": 6390,
+   "sha256": "4128065589fecf37e73dec1b5efa5a66b383616ba8cb7b2754e3e5d67ae5272f"
+  },
+  {
+   "path": "02-research/blog-post.html",
+   "bytes": 149668,
+   "sha256": "03552ec9d5e55cd4b9f7fabb82085a37473c24aad53a3ff0bb706e599a07e000"
+  },
+  {
+   "path": "02-research/blog-post.txt",
+   "bytes": 22866,
+   "sha256": "2ade2a591f6a4b332a2b0e8e16663a68e91d6b0ec956e8be1f056401c06dc29a"
+  },
+  {
+   "path": "02-research/kvq-algorithm.md",
+   "bytes": 21200,
+   "sha256": "459dd428f3dcd3708ef575993d3ac1ee8a808b534030fa024c2e34ead37b96f2"
+  },
+  {
+   "path": "02-research/model-config.inkling-2-mini.json",
+   "bytes": 2722,
+   "sha256": "a7a349601f0984c4abf999c480ef775d8567d21f5f84b4e8a3e035b44f288dc2"
+  },
+  {
+   "path": "02-research/retrieval-log.json",
+   "bytes": 4065,
+   "sha256": "87cbd21b71541fcf8e16151f54a7f70ac92371718cd1963aad9b2c6b6c7a0baa"
+  },
+  {
+   "path": "02-research/api/hf-model-base.json",
+   "bytes": 10269,
+   "sha256": "51518f28a212d8ec966e1b16c216eda04172472ae4b44d3fc7ab2f7789ccf23c"
+  },
+  {
+   "path": "02-research/api/hf-model-drafter.json",
+   "bytes": 8227,
+   "sha256": "61a0c17164cc4ef49d944ef52ddd1b0a651824d67fcef7a1e2851e93e3560b74"
+  },
+  {
+   "path": "02-research/api/hf-model-gguf.json",
+   "bytes": 11370,
+   "sha256": "4b8585ddb24d52b18c37af6fc0cf399bb589771c8e26b76d126d29f7e377b804"
+  },
+  {
+   "path": "03-source-evidence/blob-verification.txt",
+   "bytes": 1744,
+   "sha256": "329ddd7dbae58f5790b6b342fa5e3812b35871e07536b39368ff0757d06b3d69"
+  },
+  {
+   "path": "03-source-evidence/claims.csv",
+   "bytes": 7013,
+   "sha256": "c9a9796a22ff6b10c2fee3718215fa3f48de1ca07434b88bb68c584762289427"
+  },
+  {
+   "path": "03-source-evidence/excerpts/01-get_can_shift.cpp.txt",
+   "bytes": 388,
+   "sha256": "335ecbc6a3681c560ef87bdf603d6c68e746a3e91caaf641ddb9edd182954b65"
+  },
+  {
+   "path": "03-source-evidence/excerpts/02-seq_rm-middle-range-abort.cpp.txt",
+   "bytes": 3171,
+   "sha256": "5e2bd8ea0c76052969a7f32546a6c51767f7b6af5a549382be2bed4d484caaab"
+  },
+  {
+   "path": "03-source-evidence/excerpts/03-seq_cp-whole-sequence.cpp.txt",
+   "bytes": 2314,
+   "sha256": "6e8ca9fc053e17e1c75aff8d0ddee33d9ebb5c395b4450701eb494bc4afe3a0e"
+  },
+  {
+   "path": "03-source-evidence/excerpts/04-seq_add-seq_div-abort.cpp.txt",
+   "bytes": 1255,
+   "sha256": "6622e199f3cf6a276f5ec5a79d50458ec3ed7ca286c89103dc873ab11079e215"
+  },
+  {
+   "path": "03-source-evidence/excerpts/05-server-disables-cache-reuse.cpp.txt",
+   "bytes": 1323,
+   "sha256": "1aeb1c614baf86409e46fcf44426639652af837200ed8bb36a9a2df1689236d2"
+  },
+  {
+   "path": "03-source-evidence/excerpts/06-arg-kvq-help.cpp.txt",
+   "bytes": 950,
+   "sha256": "2350a0ecfe140de6423f4bc11353f982ad622b4050e0e095e0b5085eca3a529b"
+  },
+  {
+   "path": "03-source-evidence/excerpts/07-parallel-buffer-reservation.cpp.txt",
+   "bytes": 1533,
+   "sha256": "7cfcc70a27c24dca249db5148192e00c1801df581a0fbf66bfd2562f31b0f7e9"
+  },
+  {
+   "path": "03-source-evidence/excerpts/08-readme-claim.cpp.txt",
+   "bytes": 912,
+   "sha256": "e115b8d5e5588e2188de7e4c76cc033ca3aaf6801ab8f82c039e4277f9d2d28d"
+  },
+  {
+   "path": "03-source-evidence/excerpts/09-readme-host-ram.cpp.txt",
+   "bytes": 823,
+   "sha256": "6e80d7792d6a1ede072cd9ba61cf43ee5f874df4296b59661664d16caf0b5271"
+  },
+  {
+   "path": "03-source-evidence/excerpts/10-readme-530k.cpp.txt",
+   "bytes": 841,
+   "sha256": "ed33c59d09565a5b4da790335b9abdb8296363d9b663349705039b9aefd8bf0a"
+  },
+  {
+   "path": "03-source-evidence/excerpts/11-doc-memory-budget.cpp.txt",
+   "bytes": 2107,
+   "sha256": "2d03fdedab38d6fd77c908c6d81ac6961332b682a9189f3dce0c7dc5cf66c4f4"
+  },
+  {
+   "path": "03-source-evidence/excerpts/12-doc-layout-sinks.cpp.txt",
+   "bytes": 1903,
+   "sha256": "fce57d71e27fb6eddbabc5edadff79b1c54f884f32b11f297ab78c99918c55f2"
+  },
+  {
+   "path": "03-source-evidence/excerpts/13-doc-bit-allocation.cpp.txt",
+   "bytes": 1821,
+   "sha256": "d0d248d7c837e99fa9df97e38306a41d753cb43482de97750a23b6421e13443f"
+  },
+  {
+   "path": "03-source-evidence/excerpts/14-doc-lead-lookahead.cpp.txt",
+   "bytes": 850,
+   "sha256": "1277093de514fe35d0f6a918c249805084db702b0291a377faa05bb506321a70"
+  },
+  {
+   "path": "03-source-evidence/excerpts/15-doc-code-domain.cpp.txt",
+   "bytes": 941,
+   "sha256": "9bc037b064546dec2441312f3d707ced322a9a72aae612ad3b2b74597f25722c"
+  },
+  {
+   "path": "04-analysis/arithmetic-check.md",
+   "bytes": 3759,
+   "sha256": "2f196d958841272a0438eb16f556ca77877597518a838f567585e810f8c20c18"
+  },
+  {
+   "path": "04-analysis/assessment.md",
+   "bytes": 10353,
+   "sha256": "9eac2467a3af3140a842d7088d706c3ba2688e604b314a139d40920e3883a611"
+  },
+  {
+   "path": "05-verification/expected-checks.tsv",
+   "bytes": 2682,
+   "sha256": "3abec2dc112396da68c67cd6e970c63d208de9d9b82e9dfedf5c2d806dcc25db"
+  },
+  {
+   "path": "05-verification/fetch-source.sh",
+   "bytes": 1251,
+   "sha256": "9cf73a82c0af0209b06f4999c52c5bb8b23483dcd23e4d7e43f5fa828cb61b0b"
+  },
+  {
+   "path": "05-verification/verify.sh",
+   "bytes": 7573,
+   "sha256": "3598e30395f2c52c51b125d4078a3ff5342e950d6eb4378f3f0cd249ed39732c"
+  },
+  {
+   "path": "06-runtime/app-log-extract.log",
+   "bytes": 593088,
+   "sha256": "27139528eda1c379046d5917dae4946d775a1032f0cc57e63ea563fd1acc7602"
+  },
+  {
+   "path": "06-runtime/app-log-full.log",
+   "bytes": 9169182,
+   "sha256": "223ec841a25bba7c0643b91b27f6d788ab60b2171f3e2f139c5db242166d18d2"
+  },
+  {
+   "path": "06-runtime/sandbox-center.log",
+   "bytes": 8239,
+   "sha256": "5bc4b6c75cf13cbf29dcffca736f2aad84274e9ffeae170bcdf4e67f5891be41"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# src/llama-memory-hybrid-kvq.cpp  L697-713
+# position renumbering (context shift / self-extend) aborts
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/src/llama-memory-hybrid-kvq.cpp#L697-L713
+
+  697 | }
+  698 | 
+  699 | void llama_memory_hybrid_kvq::seq_add(llama_seq_id seq_id, llama_pos p0, llama_pos p1, llama_pos shift) {
+  700 |     if (params.enabled) {
+  701 |         GGML_ABORT("seq_add is not supported by the two-tier KV cache (--kvq): qwen35 uses IMROPE, its keys cannot be shifted in any KV cache (llama_memory_can_shift is false without --kvq too). Disable the context shift and --cache-reuse.");
+  702 |     }
+  703 | 
+  704 |     llama_memory_hybrid::seq_add(seq_id, p0, p1, shift);
+  705 | }
+  706 | 
+  707 | void llama_memory_hybrid_kvq::seq_div(llama_seq_id seq_id, llama_pos p0, llama_pos p1, int d) {
+  708 |     if (params.enabled) {
+  709 |         GGML_ABORT("seq_div is not supported by the two-tier KV cache (--kvq): qwen35 uses IMROPE, its keys cannot be shifted in any KV cache (llama_memory_can_shift is false without --kvq too). Disable the context shift (self-extend).");
+  710 |     }
+  711 | 
+  712 |     llama_memory_hybrid::seq_div(seq_id, p0, p1, d);
+  713 | }

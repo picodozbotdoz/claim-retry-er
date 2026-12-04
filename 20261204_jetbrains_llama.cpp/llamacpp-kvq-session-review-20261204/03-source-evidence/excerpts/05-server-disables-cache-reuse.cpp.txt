@@ -1,0 +1,25 @@
+# tools/server/server-context.cpp  L1528-1548
+# server detects can_shift == false at startup and disables cache_reuse with a warning
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/tools/server/server-context.cpp#L1528-L1548
+
+ 1528 |         }
+ 1529 | 
+ 1530 |         mtmd_cap = mtmd_helper_get_capabilities(model_tgt, mctx);
+ 1531 |         // the helper only knows about the built-in video decoder
+ 1532 |         mtmd_cap.video = mtmd_cap.video || (mtmd_cap.vision && init_opt.video_params.decoder != nullptr);
+ 1533 | 
+ 1534 |         if (!llama_memory_can_shift(llama_get_memory(ctx_tgt))) {
+ 1535 |             if (params_base.ctx_shift) {
+ 1536 |                 params_base.ctx_shift = false;
+ 1537 |                 SRV_WRN("%s\n", "ctx_shift is not supported by this context, it will be disabled");
+ 1538 |             }
+ 1539 | 
+ 1540 |             if (params_base.n_cache_reuse) {
+ 1541 |                 params_base.n_cache_reuse = 0;
+ 1542 |                 SRV_WRN("%s\n", "cache_reuse is not supported by this context, it will be disabled");
+ 1543 |             }
+ 1544 |         }
+ 1545 | 
+ 1546 |         if (llama_model_n_swa(model_tgt) == 0) {
+ 1547 |             if (params_base.swa_full) {
+ 1548 |                 params_base.swa_full = false;

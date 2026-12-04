@@ -1,0 +1,39 @@
+# src/llama-memory-hybrid-kvq.cpp  L596-630
+# prefix copy only supports the whole sequence (or up to its last position)
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/src/llama-memory-hybrid-kvq.cpp#L596-L630
+
+  596 | // or report an error)
+  597 | bool llama_memory_hybrid_kvq::seq_cp_try(llama_seq_id seq_id_src, llama_seq_id seq_id_dst) {
+  598 |     return seq_cp_impl(seq_id_src, seq_id_dst, 0, -1, true);
+  599 | }
+  600 | 
+  601 | bool llama_memory_hybrid_kvq::seq_cp_impl(llama_seq_id seq_id_src, llama_seq_id seq_id_dst, llama_pos p0, llama_pos p1, bool try_pages) {
+  602 |     if (!fitter) {
+  603 |         if (params.enabled || store) {
+  604 |             GGML_ABORT("seq_cp is not supported by the two-tier KV cache (--kvq) without the fit mode");
+  605 |         }
+  606 |         llama_memory_hybrid::seq_cp(seq_id_src, seq_id_dst, p0, p1);
+  607 |         return true;
+  608 |     }
+  609 |     if (seq_id_src < 0 || seq_id_src >= store->n_seq() || seq_id_dst < 0 || seq_id_dst >= store->n_seq()) {
+  610 |         GGML_ABORT("seq_cp of sequence %d to %d: the two-tier KV cache (--kvq) has %d sequences (n_seq_max)", seq_id_src, seq_id_dst, store->n_seq());
+  611 |     }
+  612 |     if (seq_id_src == seq_id_dst) {
+  613 |         return true;
+  614 |     }
+  615 |     const llama_seq_id src = seq_id_src;
+  616 |     const llama_seq_id dst = seq_id_dst;
+  617 | 
+  618 |     // no job in flight in src, its ring and the host store complete (the same steps as a state save)
+  619 |     fitter->wait_jobs(src);
+  620 |     tail_release(src);
+  621 |     const llama_pos n_src = n_pos(src);
+  622 |     p1 = pos_cache(src, p1);
+  623 |     if (p0 > 0 || (p1 >= 0 && p1 < n_src)) {
+  624 |         GGML_ABORT("seq_cp of positions [%d, %d) is not supported by the two-tier KV cache (--kvq): it copies a whole sequence ([0, -1), or up to a position at or after its last one, here %d). Copy the whole sequence and remove the end with seq_rm, or run without --kvq.", p0, p1, n_src - 1);
+  625 |     }
+  626 |     if (n_src > 0 && fitter->has_failed(src)) {
+  627 |         GGML_ABORT("seq_cp of sequence %d: its fit failed, the sequence cannot be copied", src);
+  628 |     }
+  629 | 
+  630 |     const int32_t n_share = fitter->n_shared(src);

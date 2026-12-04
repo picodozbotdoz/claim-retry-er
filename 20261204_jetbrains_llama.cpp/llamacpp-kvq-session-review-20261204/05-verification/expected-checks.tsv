@@ -1,0 +1,24 @@
+﻿id	description	file	literal_pattern	class
+C01	--kvq help text states the forced constraints	common/arg.cpp	forces 1 slot, q8_0 K/V	verified-source
+C02	get_can_shift is defined for the kvq memory module	src/llama-memory-hybrid-kvq.cpp	bool llama_memory_hybrid_kvq::get_can_shift() const {	verified-source
+C02b	get_can_shift returns false	src/llama-memory-hybrid-kvq.cpp	    return false;	verified-source
+C03	server disables cache_reuse when can_shift is false	tools/server/server-context.cpp	cache_reuse is not supported by this context, it will be disabled	verified-source
+C04	middle-range seq_rm aborts	src/llama-memory-hybrid-kvq.cpp	Removing a middle range is not supported. Disable the context shift and --cache-reuse	verified-source
+C05	seq_rm cutting the coarse region aborts	src/llama-memory-hybrid-kvq.cpp	it would remove the packed coarse region	verified-source
+C06	seq_add aborts	src/llama-memory-hybrid-kvq.cpp	seq_add is not supported by the two-tier KV cache	verified-source
+C07	seq_div aborts	src/llama-memory-hybrid-kvq.cpp	seq_div is not supported by the two-tier KV cache	verified-source
+C08	seq_cp only copies a whole sequence	src/llama-memory-hybrid-kvq.cpp	it copies a whole sequence	verified-source
+C09	parallel>1 requires reserving the packed graph	src/llama-context.cpp	--kvq with --parallel %u	verified-source
+C10	Q8_0 KV is 17 KiB per token	docs/development/kvq-algorithm.md	17 KiB/tok	verified-source
+C11	compressed cache grows 3.1 KiB per token	docs/development/kvq-algorithm.md	~3.1 KiB/tok	verified-source
+C12	4 pinned attention sinks	docs/development/kvq-algorithm.md	n_sink = 4	verified-source
+C13	top-1024 prefetch covers the true top-64	docs/development/kvq-algorithm.md	true top-64 high-attention tokens	verified-source
+C14	2 bits/dim K, 1 bit/dim V	docs/development/kvq-algorithm.md	bits/dim	verified-source
+C15	inverse transform pushed onto the query	docs/development/kvq-algorithm.md	8,192× cheaper	verified-source
+C16	500K (530K) context on RTX 5070 Ti	README.md	or 530K to be precise	verified-source
+C17	13 GiB host RAM at 500K	README.md	Host RAM needed at 500k is about 13 GiB	verified-source
+C18	model architecture fields	02-research/model-config.inkling-2-mini.json	num_hidden_layers	verified-artifact
+C19	KLD 0.0082 / 97.8% top-1 vs Q4 KV 0.0101 / 97.2%	02-research/blog-post.txt	KL divergence of 0.0082	vendor-claim
+C20	fidelity flat with length, 0.005 -> 0.008	02-research/blog-post.txt	changing only from 98.2% to 97.9%	vendor-claim
+C21	Terminal-Bench 44/88 vs 40/88	02-research/blog-post.txt	solved 44 / 88 tasks	vendor-claim
+C22	fork status, 141 ahead / 320 behind	02-research/api/compare-upstream.json	ahead_by	verified-artifact

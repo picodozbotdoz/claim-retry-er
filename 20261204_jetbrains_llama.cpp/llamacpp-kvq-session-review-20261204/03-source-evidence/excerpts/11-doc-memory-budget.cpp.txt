@@ -1,0 +1,18 @@
+# docs/development/kvq-algorithm.md  L13-26
+# memory budget table and decode-side summary
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/docs/development/kvq-algorithm.md#L13-L26
+
+   13 | | Component at 500K context | Stock `llama.cpp` (`Q8_0` KV) | `--kvq` Two-Tier Architecture |
+   14 | |---|---|---|
+   15 | | Full-attention KV cache in VRAM | `~8.5 GiB` (`17 KiB/tok` target + `4 KiB/tok` draft) | **`~2.0 GiB` compressed K2V1** (`~3.1 KiB/tok` total VRAM growth) |
+   16 | | Prefill attention mask compute buffer (`-ub 2048`) | `~8.0 GiB` (`+16 KiB/tok` `kq_mask`) | **`0 MiB`** (position-derived `posmask`) |
+   17 | | Vision projector compute buffer (`mmproj`) | `~3.1 GiB` permanently resident | **`0 MiB`** during text decode (`--mmproj-vram-swap`) |
+   18 | | Exact `Q8_0` KV store | in VRAM (OOM) | **`~8.5 GiB` in pinned host RAM** (+`~2 GiB` peak during prefill) |
+   19 | | **Total active VRAM at 500K** | **`~35.6 GiB` (OOM on 16 & 24 GB)** | **`15.5 GiB` (fits 16 GB GPU)** |
+   20 | 
+   21 | The core design solves both halves of the problem differently because **prefill** and **decode** have opposite arithmetic intensities:
+   22 | 
+   23 | 1. **Prefill (compute-bound, `~350 ms` per 2,048-token ubatch):** Stream exact `Q8_0` KV **one full-attention layer at a time** from pinned host RAM over PCIe while the GPU processes the preceding layers, freeing each layer's VRAM immediately after attention.
+   24 | 2. **Decode (latency-bound, `~200–300 µs` per layer):** Keep a **4× smaller metric-weighted K2V1 compressed KV cache** in VRAM for all 500K tokens, use **Layer `N-2` lookahead** to predict the top `1,024` tokens two layers ahead of each full-attention layer, deduplicate against a **4,096-slot resident `Q8_0` LRU cache**, asynchronously fetch **only the missing `Q8_0` rows (`~300 KiB`/layer)** from pinned host RAM in parallel with GPU compute, and evaluate **hybrid two-tier attention** (exact `Q8_0` on hot resident + tail tokens, compressed K2V1 in the code domain on the low-weight tail).
+   25 | 
+   26 | ---

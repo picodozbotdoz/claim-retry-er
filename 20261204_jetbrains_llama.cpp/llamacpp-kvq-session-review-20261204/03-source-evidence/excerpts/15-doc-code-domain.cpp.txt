@@ -1,0 +1,11 @@
+# docs/development/kvq-algorithm.md  L136-142
+# attention computed in the code domain, inverse transform pushed onto the query
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/docs/development/kvq-algorithm.md#L136-L142
+
+  136 | 
+  137 | ### 6.1 Computing Directly in the Code Domain
+  138 | 
+  139 | Rather than applying the inverse transform $F^{-1}$ to every compressed key and value row (which would cost $O(n_{\text{coarse}} D^2)$), `kvq-attn.cu` pushes $F^{-1}$ onto the query and the per-chunk accumulator (costing only $O(n_{\text{chunk}} D^2)$ — **8,192× cheaper!**):
+  140 | 
+  141 | 1. **`kvq_prep` (once per `(chunk, kv_head)`):**
+  142 |    - Pre-transforms each query into the chunk's code basis: $q_t = (F_K^{-\top} q) \odot \text{step}_K$, computes the mean offset scalar $q \cdot \mu_K$, and records `max |qt|` per 32-dim slice for `f16` power-of-2 dynamic scaling.

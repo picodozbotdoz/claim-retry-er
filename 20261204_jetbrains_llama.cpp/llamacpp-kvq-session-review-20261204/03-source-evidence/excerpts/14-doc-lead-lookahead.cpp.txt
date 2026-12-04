@@ -1,0 +1,9 @@
+# docs/development/kvq-algorithm.md  L100-104
+# layer N-2 lookahead and top-1024 prefetch
+# source: https://github.com/JetBrains-Hardware/llama.cpp/blob/77ca8d537bdba8ef3216596e7c84bdebed858b76/docs/development/kvq-algorithm.md#L100-L104
+
+  100 | ### 5.1 Why `Layer N-2` Lookahead Works
+  101 | 
+  102 | In residual-stream transformers, hidden states evolve gradually across adjacent layers: $h_{N-2} \approx h_N$. Consequently, projecting a "lookahead query" $q^{\text{early}}_N = W_{q,N} \cdot \mathrm{norm}(h_{N-2})$ at the input of layer $N - \text{lead}$ (default `lead = 2`) and scoring it against the VRAM-resident K2V1 codes of layer $N$ yields approximate attention weights whose **top `1,024` tokens** cover nearly all of layer $N$'s true top-64 high-attention tokens.
+  103 | 
+  104 | ### 5.2 Striped Top-K Scoring (`GGML_KVQ_SCORE_TOPK`)
