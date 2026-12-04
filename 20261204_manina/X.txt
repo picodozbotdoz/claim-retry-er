@@ -1,0 +1,25 @@
+https://x.com/iamhenryyuan/status/2128339397841948970?a=l4leorMj3__5FC_pqCM&s=19
+--
+One way to try Manina-4B-Lite on a real iPhone is ESP32 iPhone Agent.
+
+A $7 ESP32, no strings attached: no computer, no developer mode, no Xcode, no jailbreak. Works on iPhone 8 and up, and it's fast now.
+
+On iOS 27 the app can read the screen through Screen Recording instead of AirPlay mirroring, so it's quicker, and Manina-4B-Lite reacts in ~100ms.
+
+1.0.14 (live on Testflight now):
+1. iOS 27 Screen Recording mode: the app sees the screen itself and the board only taps. No Wi-Fi or screen mirroring needed.
+2. With your own AI key, Manina AI can still handle the simple steps so runs go faster (optional).
+3. Shortcuts can run a saved instruction and pass the result to the next action.
+4. Opening apps by name is faster and more reliable.
+5. New health check page: tests the board, firmware, Bluetooth, mirroring, pointer and model one by one, with a fix button when something's wrong.
+6. Lots of bug fixes.
+
+2,300+ TestFlight testers, 5,800+ GitHub stars.
+
+PRs welcome, every contribution counts. If you record a successful run or hit a bug, post it on X and tag me. There are a lot of great PRs and ideas I haven't had time to merge yet.
+
+App Store and Google Play are both in review.
+
+Install (TestFlight inside): manina.ai/install
+Try the model in your browser: manina.ai/llm
+GitHub: https://github.com/onehumanbeing/esp32-iphone-agent
