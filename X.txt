@@ -1,0 +1,5 @@
+https://x.com/viperbjk/status/2129280664423854238?
+"""
+It was annonced for several months, now here it is: github.com/bkerler/emu-rpc 
+An emulation framework that can be used with AI RE-agents using rpc. Supports pointer-auth and float extensions, based on unicorn, with integrated support for IDA, Binary Ninja, Ghidra. Enjoy !
+"""
